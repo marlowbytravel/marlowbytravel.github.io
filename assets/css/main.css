@@ -3690,37 +3690,3 @@ section,
 }
 
 
-.pricing-plans { padding: 72px 0; background: #F7F5FB; }
-.pricing-plans h2 { color: #1B2B4B; font-weight: 700; }
-.pricing-plans p { color: #3B281E; }
-
-.plan-card {
-  position: relative; height: 100%;
-  background: #fff; border: 1px solid rgba(27,43,75,.25);
-  border-top: 6px solid #C85A32; border-radius: 16px;
-  padding: 36px 28px; display: flex; flex-direction: column;
-}
-.plan-card.featured { box-shadow: 0 12px 32px rgba(27,43,75,.18); }
-.plan-card h3 { color: #1B2B4B; font-weight: 700; margin: 0 0 8px; }
-
-.plan-badge {
-  position: absolute; top: -16px; left: 50%; transform: translateX(-50%);
-  background: #1B2B4B; color: #D4AF37;
-  font-size: 15px; font-weight: 600; padding: 4px 16px; border-radius: 999px;
-}
-
-.plan-price { font-size: 44px; font-weight: 700; color: #1B2B4B; margin: 0 0 16px; }
-.plan-price span { font-size: 18px; font-weight: 400; color: #3B281E; }
-
-.plan-list { list-style: none; padding: 0; margin: 0 0 28px; flex-grow: 1; }
-.plan-list li { color: #3B281E; font-size: 18px; padding: 6px 0; }
-.plan-list i { color: #C85A32; margin-right: 8px; }
-
-.plan-btn {
-  display: block; text-align: center;
-  background: #C85A32; color: #fff;
-  font-weight: 700; font-size: 19px;
-  padding: 14px; border-radius: 8px; text-decoration: none;
-}
-.plan-btn:hover { background: #1B2B4B; color: #fff; }
-.plan-note { font-size: 15px; }
