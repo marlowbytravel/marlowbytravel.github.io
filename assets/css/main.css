@@ -3688,16 +3688,16 @@ section,
     grid-template-columns: repeat(2, 1fr);
   }
 }
-.pricing .pricing-item .cta-btn {
-  background: #C85A32;
-  border-color: #C85A32;
-  color: #fff;
+.pricing-item .cta-btn,
+.pricing-item.featured .cta-btn {
+  background: #C85A32 !important;
+  border-color: #C85A32 !important;
+  color: #fff !important;
   font-weight: 700;
   font-size: 19px;
 }
-.pricing .pricing-item .cta-btn:hover {
-  background: #1B2B4B;
-  border-color: #1B2B4B;
-  color: #fff;
+.pricing-item .cta-btn:hover {
+  background: #1B2B4B !important;
+  border-color: #1B2B4B !important;
 }
 
