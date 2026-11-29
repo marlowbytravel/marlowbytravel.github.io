@@ -14,7 +14,7 @@
   --marlowby-gold: #D9A036;       /* Secondary badges, hover states, stars */
   --marlowby-cream: #FAF6F0;      /* Warm main page background */
   --marlowby-brown: #3B281E;      /* Dark headings & main body text */
-  --marlowby-olive: #263B59;      /* Secondary sections, borders, tags */
+  --marlowby-navy: #263B59;      /* Secondary sections, borders, tags */
 
   /* Template Overrides (Updates the entire website) */
   --background-color: var(--marlowby-cream); 
@@ -1321,7 +1321,7 @@ section,
 }
 
 .about .pillar-icon i {
-  color: var(--marlowby-olive);
+  color: var(--marlowby-navy);
   font-size: 1.4rem;
 }
 
@@ -1462,7 +1462,7 @@ section,
 }
 
 .how-tab:focus-visible {
-    outline: 2px solid var(--marlowby-olive);
+    outline: 2px solid var(--marlowby-navy);
     outline-offset: 3px;
 }
 
@@ -2831,9 +2831,9 @@ section,
   box-shadow: 0 4px 15px color-mix(in srgb, var(--marlowby-gold), transparent 50%);
 }
 
-/* 4. Reusable Olive & Gold Utility Badges (For City Cards & Pricing later) */
-.badge-olive {
-  background-color: var(--marlowby-olive);
+/* 4. Reusable Navy & Gold Utility Badges (For City Cards & Pricing later) */
+.badge-navy {
+  background-color: var(--marlowby-navy);
   color: var(--marlowby-cream);
 }
 
@@ -2981,7 +2981,7 @@ section,
   padding: 0;
   overflow: hidden;
   border: 0;
-  background: var(--marlowby-olive);
+  background: var(--marlowby-navy);
   cursor: pointer;
 }
 
@@ -3011,7 +3011,7 @@ section,
 
 .city-card-location {
   margin-bottom: 8px;
-  color: var(--marlowby-olive);
+  color: var(--marlowby-navy);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -3141,7 +3141,7 @@ section,
   position: relative;
   height: 290px;
   overflow: hidden;
-  background: var(--marlowby-olive);
+  background: var(--marlowby-navy);
 }
 
 .city-modal-hero::after {
@@ -3278,9 +3278,9 @@ section,
 
 .city-back-button {
   padding: 11px 19px;
-  border: 1px solid var(--marlowby-olive);
+  border: 1px solid var(--marlowby-navy);
   border-radius: 5px;
-  background: var(--marlowby-olive);
+  background: var(--marlowby-navy);
   color: #fff;
   font: inherit;
   font-size: 0.86rem;
