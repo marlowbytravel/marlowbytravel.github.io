@@ -3710,8 +3710,7 @@ section,
   font-family: "Playfair Display", serif !important;
 }
 .hero .gold-text { color: #D4AF37; }
-.hero .video-overlay {
-  background: linear-gradient(100deg, rgba(27,43,75,0.9), rgba(59,40,30,0.72));
+
 }
 .hero .hero-buttons .btn {
   font-weight: 700;
