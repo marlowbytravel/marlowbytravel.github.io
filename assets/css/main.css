@@ -1135,8 +1135,8 @@ section,
 
 .hero .hero-buttons .btn.btn-outline {
   background: transparent;
-  color: var(--marlowby-cream);
-  border: 1px solid rgba(250, 246, 240, 0.7);
+  color: var(--marlowby-navy);
+  border: 1px solid var(--marlowby-navy);
 }
 
 .hero .hero-buttons .btn.btn-outline:hover {
