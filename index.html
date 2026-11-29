@@ -744,64 +744,72 @@ document.getElementById("city-modal")?.addEventListener("click", event => {
   </div>
 </section>
 
-    <!-- Pricing Section -->
-<section id="pricing" class="pricing-plans section">
+<!-- Pricing Section -->
+<section id="pricing" class="pricing section">
+
+  <!-- Section Title -->
+  <div class="container section-title" data-aos="fade-up">
+    <span class="subtitle">Pricing</span>
+    <h2>Choose Your Plan</h2>
+    <p>Every box is a different U.S. city. Pick how much you want inside.</p>
+  </div><!-- End Section Title -->
+
   <div class="container">
-    <div class="text-center mb-5">
-      <h2>Choose Your Plan</h2>
-      <p>Every box is a different U.S. city. Pick how much you want inside.</p>
-    </div>
+    <div class="row gy-4">
 
-    <div class="row gy-4 justify-content-center">
-
-      <!-- Wanderer -->
-      <div class="col-lg-4 col-md-6">
-        <div class="plan-card">
+      <div class="col-lg-4" data-aos="zoom-in" data-aos-delay="100">
+        <div class="pricing-item">
           <h3>Wanderer</h3>
-          <p class="plan-price">$25 <span>/ box</span></p>
-          <ul class="plan-list">
-            <li><i class="bi bi-check-circle-fill"></i> 3 local items</li>
-            <li><i class="bi bi-check-circle-fill"></i> Fold-out neighborhood map</li>
-            <li><i class="bi bi-check-circle-fill"></i> Shipping: $8</li>
+          <p class="description">A small taste of a new city each month.</p>
+          <h4><sup>$</sup>25<span> / box</span></h4>
+          <a href="#pricing" class="cta-btn">Start Wandering</a>
+          <p class="text-center small">Shipping: $8</p>
+          <ul>
+            <li><i class="bi bi-check"></i> <span>3 local items</span></li>
+            <li><i class="bi bi-check"></i> <span>Fold-out neighborhood map</span></li>
+            <li class="na"><i class="bi bi-x"></i> <span>Discounts at local stores</span></li>
+            <li class="na"><i class="bi bi-x"></i> <span>Custom pairing</span></li>
           </ul>
-          <a href="subscribe.html" class="plan-btn">Start Wandering</a>
         </div>
       </div>
 
-      <!-- Explorer (featured) -->
-      <div class="col-lg-4 col-md-6">
-        <div class="plan-card featured">
-          <span class="plan-badge">Most Popular</span>
+      <div class="col-lg-4" data-aos="zoom-in" data-aos-delay="200">
+        <div class="pricing-item featured">
+          <p class="popular">Most Popular</p>
           <h3>Explorer</h3>
-          <p class="plan-price">$35 <span>/ box</span></p>
-          <ul class="plan-list">
-            <li><i class="bi bi-check-circle-fill"></i> 5 local items</li>
-            <li><i class="bi bi-check-circle-fill"></i> Fold-out neighborhood map</li>
-            <li><i class="bi bi-check-circle-fill"></i> Shipping: $4</li>
+          <p class="description">The best balance of price and variety.</p>
+          <h4><sup>$</sup>35<span> / box</span></h4>
+          <a href="#pricing" class="cta-btn">Start Exploring</a>
+          <p class="text-center small">Shipping: $4</p>
+          <ul>
+            <li><i class="bi bi-check"></i> <span>5 local items</span></li>
+            <li><i class="bi bi-check"></i> <span>Fold-out neighborhood map</span></li>
+            <li class="na"><i class="bi bi-x"></i> <span>Discounts at local stores</span></li>
+            <li class="na"><i class="bi bi-x"></i> <span>Custom pairing</span></li>
           </ul>
-          <a href="subscribe.html" class="plan-btn">Start Exploring</a>
         </div>
       </div>
 
-      <!-- Navigator -->
-      <div class="col-lg-4 col-md-6">
-        <div class="plan-card">
+      <div class="col-lg-4" data-aos="zoom-in" data-aos-delay="300">
+        <div class="pricing-item">
           <h3>Navigator</h3>
-          <p class="plan-price">$55 <span>/ box</span></p>
-          <ul class="plan-list">
-            <li><i class="bi bi-check-circle-fill"></i> 6 local items</li>
-            <li><i class="bi bi-check-circle-fill"></i> Fold-out neighborhood map</li>
-            <li><i class="bi bi-check-circle-fill"></i> Free shipping</li>
-            <li><i class="bi bi-check-circle-fill"></i> Discounts at local stores</li>
-            <li><i class="bi bi-check-circle-fill"></i> Custom painting</li>
+          <p class="description">The full local experience, with perks.</p>
+          <h4><sup>$</sup>55<span> / box</span></h4>
+          <a href="#pricing" class="cta-btn">Start Navigating</a>
+          <p class="text-center small">Free shipping</p>
+          <ul>
+            <li><i class="bi bi-check"></i> <span>6 local items</span></li>
+            <li><i class="bi bi-check"></i> <span>Fold-out neighborhood map</span></li>
+            <li><i class="bi bi-check"></i> <span>Discounts at local stores</span></li>
+            <li><i class="bi bi-check"></i> <span>Custom pairing</span></li>
           </ul>
-          <a href="subscribe.html" class="plan-btn">Start Navigating</a>
         </div>
       </div>
 
     </div>
-    <p class="text-center mt-4 plan-note">Prices are for demonstration only.</p>
+    <p class="text-center mt-4 small">Prices are for demonstration only.</p>
   </div>
+
 </section><!-- /Pricing Section -->
     <!-- Faq Section -->
     <section id="faq" class="faq section">
