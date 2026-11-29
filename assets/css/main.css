@@ -3695,7 +3695,7 @@ section,
   color: #fff !important;
   font-weight: 700;
   font-size: 19px;
-
+}
 /* ---- Hero: match mockup ---- */
 :root {
   --default-font: "Source Sans 3", system-ui, sans-serif;
@@ -3743,7 +3743,7 @@ section,
 @media (max-width: 991px) { .month-card { margin-top: 32px; } }
 
   
-}
+
 .pricing-item .cta-btn:hover {
   background: #1B2B4B !important;
   border-color: #1B2B4B !important;
