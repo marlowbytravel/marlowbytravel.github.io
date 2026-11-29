@@ -14,7 +14,7 @@
   --marlowby-gold: #D9A036;       /* Secondary badges, hover states, stars */
   --marlowby-cream: #FAF6F0;      /* Warm main page background */
   --marlowby-brown: #3B281E;      /* Dark headings & main body text */
-  --marlowby-olive: #5E6B47;      /* Secondary sections, borders, tags */
+  --marlowby-olive: #263B59;      /* Secondary sections, borders, tags */
 
   /* Template Overrides (Updates the entire website) */
   --background-color: var(--marlowby-cream); 
