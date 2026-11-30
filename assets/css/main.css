@@ -480,6 +480,10 @@ h6 {
   color: var(--marlowby-cream);
   opacity: 0.85;
 }
+.footer .footer-content p .gold-text {
+  color: var(--marlowby-gold);
+  opacity: 1;
+}
 
 /* Newsletter */
 .footer .newsletter-form {
