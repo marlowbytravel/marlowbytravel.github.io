@@ -3707,8 +3707,8 @@ section,
   --nav-font: "Source Sans 3", sans-serif;
 }
 .hero {
-  --marlowby-gold: var(--marlowby-gold);
-  --marlowby-cream: var(--marlowby-cream);
+   var(--marlowby-gold);
+   var(--marlowby-cream);
 }
 .hero h1 {
   font-family: "Playfair Display", serif !important;
