@@ -3725,7 +3725,7 @@ section,
 .month-card {
   width: 100%;
   max-width: 420px;
-  background:  #FFFFFF;
+  background: var(--marlowby-cream);
   color: var(--marlowby-navy);
   border-radius: 4px;
   border-top: 6px solid  var(--marlowby-terracotta);
