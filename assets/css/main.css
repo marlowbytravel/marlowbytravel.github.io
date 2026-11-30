@@ -1077,8 +1077,8 @@ section,
 
 /* Now Shipping Banner */
 .hero .location-banner {
-  background: rgba(250, 246, 240, 0.12);
-  border: 1px solid var(--marlowby-gold);
+  background: rgba(250, 246, 240, 0.12) !important; 
+  border: 1px solid var(--marlowby-gold) !important;
   border-radius: 5px !important;
   color: var(--marlowby-cream);
   backdrop-filter: blur(8px);
@@ -1089,7 +1089,7 @@ section,
 }
 
 .hero .location-banner .live-dot {
-  background: var(--marlowby-gold);
+  background: var(--marlowby-gold) !important;
   color: var(--marlowby-brown);
   font-size: 0.65rem;
   letter-spacing: 1px;
@@ -3725,7 +3725,7 @@ section,
 .month-card {
   width: 100%;
   max-width: 420px;
-  background:  var(--marlowby-cream);
+  background:  #FFFFFF;
   color: var(--marlowby-navy);
   border-radius: 4px;
   border-top: 6px solid  var(--marlowby-terracotta);
