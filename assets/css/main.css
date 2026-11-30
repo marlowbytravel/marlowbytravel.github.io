@@ -3726,7 +3726,7 @@ section,
   width: 100%;
   max-width: 420px;
   background:  var(--marlowby-cream);
-  color: #1B2B4B;
+  color: var(--marlowby-navy);
   border-radius: 4px;
   border-top: 6px solid  var(--marlowby-terracotta);
   padding: 28px;
