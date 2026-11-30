@@ -3764,9 +3764,16 @@ section,
 }
 
 
+.footer .footer-content .logo span {
+  font-family: "Berkshire Swash", serif;
+  font-weight: 400;
+}
 
 
-
+.footer .footer-bottom .copyright .sitename {
+  font-family: "Berkshire Swash", serif;
+  font-weight: 400;
+}
 
 
 
