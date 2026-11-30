@@ -2968,7 +2968,7 @@ section,
 
 .city-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(200, 90, 50, 0.32);
+  border-color: var(--marlowby-navy);
   box-shadow: 0 16px 34px rgba(59, 40, 30, 0.11);
 }
 
