@@ -3931,7 +3931,17 @@ section,
     padding: 35px 22px;
   }
 }
+.login-nav-link {
+  color: var(--marlowby-brown);
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+  transition: 0.3s;
+}
 
+.login-nav-link:hover {
+  color: var(--marlowby-terracotta);
+}
 
 
 
