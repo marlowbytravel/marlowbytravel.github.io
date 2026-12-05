@@ -43,3 +43,33 @@ const firebaseConfig = {
 
   console.log("Marlowby Firebase initialized!");
 </script>
+// LOGIN POPUP OPEN/CLOSE
+
+const overlay = document.getElementById("overlay");
+const openLogin = document.getElementById("open-login");
+const closeLogin = document.getElementById("close-login");
+
+// Open popup
+openLogin.addEventListener("click", (e) => {
+  e.preventDefault();
+  overlay.classList.add("active");
+});
+
+// Close popup
+closeLogin.addEventListener("click", () => {
+  overlay.classList.remove("active");
+});
+
+// Close when clicking outside the box
+overlay.addEventListener("click", (e) => {
+  if (e.target === overlay) {
+    overlay.classList.remove("active");
+  }
+});
+
+// Close with Escape key
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    overlay.classList.remove("active");
+  }
+});
