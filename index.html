@@ -2,6 +2,10 @@
 <html lang="en">
 
 <head>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+    rel="stylesheet"
+  > 
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=arrow_outward" />
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
@@ -1154,17 +1158,27 @@ document.getElementById("city-modal")?.addEventListener("click", event => {
   <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
   <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
   
+
 <!-- MARLOWBY LOGIN POPUP -->
 <div class="overlay" id="overlay">
+
   <div class="login-box">
 
-    <button type="button" class="close" id="close-login" aria-label="Close login popup">
+    <!-- Close Button -->
+    <button
+      type="button"
+      class="close"
+      id="close-login"
+      aria-label="Close login popup"
+    >
       <span class="material-symbols-outlined">close</span>
     </button>
 
     <h2>Marlowby</h2>
+
     <p>Welcome back! Your next adventure awaits.</p>
 
+    <!-- Google Sign In -->
     <button type="button" id="googleSignIn" class="google-btn">
       Continue with Google
     </button>
@@ -1173,6 +1187,7 @@ document.getElementById("city-modal")?.addEventListener("click", event => {
       <span>or</span>
     </div>
 
+    <!-- Email -->
     <input
       type="email"
       id="login-email"
@@ -1180,6 +1195,7 @@ document.getElementById("city-modal")?.addEventListener("click", event => {
       autocomplete="email"
     >
 
+    <!-- Password -->
     <input
       type="password"
       id="login-password"
@@ -1187,22 +1203,30 @@ document.getElementById("city-modal")?.addEventListener("click", event => {
       autocomplete="current-password"
     >
 
+    <!-- Login -->
     <button type="button" id="loginBtn" class="login-btn">
       Log In
     </button>
 
+    <!-- Create Account -->
     <button type="button" id="signupBtn" class="signup-btn">
       Create Account
     </button>
 
-    <p id="auth-feedback"></p>
+    <!-- Feedback -->
+    <p id="auth-feedback" aria-live="polite"></p>
 
   </div>
 </div>
+<!-- END LOGIN POPUP -->
+<!-- Main JS File -->
+<script src="assets/js/main.js"></script>
 
-  <!-- Main JS File -->
-  <script src="assets/js/main.js"></script>
-  <script type="module" src="assets/js/firebase.js"></script>
+<!-- Firebase -->
+<script type="module" src="assets/js/firebase.js"></script>
+
+</body>
+</html>
 </body>
 
 </html>
