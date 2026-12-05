@@ -3849,24 +3849,20 @@ section,
   }
 }
 
-/* Close Button */
-.login-box button.close {
+.login-box .close {
   position: absolute;
-  top: 15px;
-  right: 15px;
-  width: 36px;
-  height: 36px;
-  padding: 0;
-  border: none;
-  background: transparent;
-  color: #3B281E;
-  cursor: pointer;
+  right: 20px;
+  top: 18px;
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
 }
 
-.login-box button.close .material-symbols-outlined {
+.login-box .close .material-symbols-outlined {
   font-family: 'Material Symbols Outlined';
   font-size: 26px;
   font-weight: normal;
@@ -3876,9 +3872,10 @@ section,
   -webkit-font-feature-settings: 'liga';
 }
 
-.login-box button.close:hover {
+.login-box .close:hover {
   color: #C85A32;
 }
+
 
 /* Marlowby Brand Font */
 .header .logo .sitename,
