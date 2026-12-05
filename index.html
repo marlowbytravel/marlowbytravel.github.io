@@ -1158,7 +1158,9 @@ document.getElementById("city-modal")?.addEventListener("click", event => {
 <div class="overlay" id="overlay">
   <div class="login-box">
 
-    <button type="button" class="close" onclick="closeLogin()">✕</button>
+    <button type="button" class="close" id="close-login" aria-label="Close login popup">
+      <span class="material-symbols-outlined">close</span>
+    </button>
 
     <h2>Marlowby</h2>
     <p>Welcome back! Your next adventure awaits.</p>
