@@ -3781,19 +3781,27 @@ section,
 # Marlowby Login & Sign In
 --------------------------------------------------------------*/
 
-/* Sign In Button in Header */
+/* Close Button */
+.login-box .close {
+  position: absolute;
+  right: 18px;
+  top: 16px;
+  border: none;
+  background: transparent;
+  color: var(--marlowby-brown);
+  cursor: pointer;
+  padding: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 
-.header .top-row .login-nav-link {
-  display: inline-block;
-  color: var(--marlowby-terracotta);
-  font-family: var(--nav-font);
-  font-size: 16px;
-  font-weight: 700;
-  text-decoration: none;
-  padding: 9px 18px;
-  border: 1px solid var(--marlowby-terracotta);
-  border-radius: 6px;
-  transition: 0.3s;
+.login-box .close .material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-size: 24px;
+  font-weight: normal;
+  line-height: 1;
+  font-feature-settings: 'liga';
 }
 
 .header .top-row .login-nav-link:hover {
