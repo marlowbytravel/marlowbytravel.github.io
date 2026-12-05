@@ -3831,17 +3831,41 @@ section,
 
 /* Login Box */
 
-.login-box {
-  position: relative;
-  width: 100%;
-  max-width: 420px;
-  background: var(--marlowby-cream);
-  border: 1px solid var(--marlowby-gold);
-  border-radius: 20px;
-  padding: 40px;
-  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
-  animation: popup 0.35s ease;
-  text-align: center;
+/* Sign In Button */
+.header .top-row .login-nav-link {
+  display: inline-block;
+  background-color: #C85A32;
+  color: #FAF6F0;
+  font-family: var(--nav-font);
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 11px 24px;
+  border: 2px solid #C85A32;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+/* Hover */
+.header .top-row .login-nav-link:hover {
+  background-color: #D9A036;
+  border-color: #D9A036;
+  color: #3B281E;
+}
+
+/* Click */
+.header .top-row .login-nav-link:active {
+  background-color: #D9A036;
+  border-color: #D9A036;
+  color: #3B281E;
+  transform: scale(0.97);
+}
+
+/* Keyboard focus */
+.header .top-row .login-nav-link:focus-visible {
+  outline: 2px solid #D9A036;
+  outline-offset: 3px;
 }
 
 
@@ -3861,36 +3885,39 @@ section,
 
 
 /* Close Button */
-
-.login-box .close {
+.login-box button.close {
   position: absolute;
-  right: 18px;
-  top: 16px;
+  top: 15px;
+  right: 15px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
   border: none;
   background: transparent;
-  color: var(--marlowby-brown);
+  color: #3B281E;
   cursor: pointer;
-  padding: 5px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.login-box .close .material-symbols-outlined {
+.login-box button.close .material-symbols-outlined {
   font-family: 'Material Symbols Outlined';
-  font-size: 24px;
+  font-size: 26px;
   font-weight: normal;
   font-style: normal;
   line-height: 1;
-  letter-spacing: normal;
   text-transform: none;
+  letter-spacing: normal;
   white-space: nowrap;
   direction: ltr;
   font-feature-settings: 'liga';
   -webkit-font-feature-settings: 'liga';
 }
 
-
+.login-box button.close:hover {
+  color: #C85A32;
+}
 /* Marlowby Brand Font */
 
 .header .logo .sitename,
