@@ -3775,61 +3775,9 @@ section,
   font-weight: 400;
 }
 
-
-
 /*--------------------------------------------------------------
 # Marlowby Login & Sign In
 --------------------------------------------------------------*/
-
-/* Close Button */
-.login-box .close {
-  position: absolute;
-  right: 18px;
-  top: 16px;
-  border: none;
-  background: transparent;
-  color: var(--marlowby-brown);
-  cursor: pointer;
-  padding: 5px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.login-box .close .material-symbols-outlined {
-  font-family: 'Material Symbols Outlined';
-  font-size: 24px;
-  font-weight: normal;
-  line-height: 1;
-  font-feature-settings: 'liga';
-}
-
-.header .top-row .login-nav-link:hover {
-  background: var(--marlowby-terracotta);
-  color: var(--marlowby-cream);
-}
-
-
-/* Login Popup Background */
-
-.overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(59, 40, 30, 0.55);
-  backdrop-filter: blur(8px);
-  display: none;
-  justify-content: center;
-  align-items: center;
-  z-index: 9999;
-  padding: 20px;
-}
-
-.overlay.active {
-  display: flex;
-}
-
-
-/* Login Box */
 
 /* Sign In Button */
 .header .top-row .login-nav-link {
@@ -3847,42 +3795,57 @@ section,
   transition: all 0.25s ease;
 }
 
-/* Hover */
-.header .top-row .login-nav-link:hover {
-  background-color: #D9A036;
-  border-color: #D9A036;
-  color: #3B281E;
-}
-
-/* Click */
+.header .top-row .login-nav-link:hover,
 .header .top-row .login-nav-link:active {
   background-color: #D9A036;
   border-color: #D9A036;
   color: #3B281E;
-  transform: scale(0.97);
 }
 
-/* Keyboard focus */
-.header .top-row .login-nav-link:focus-visible {
-  outline: 2px solid #D9A036;
-  outline-offset: 3px;
+/* Popup Background */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(59, 40, 30, 0.55);
+  backdrop-filter: blur(8px);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  padding: 20px;
 }
 
+.overlay.active {
+  display: flex;
+}
+
+/* Login Box */
+.login-box {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  box-sizing: border-box;
+  background-color: #FAF6F0;
+  opacity: 1;
+  border: 1px solid #D9A036;
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  animation: popup 0.35s ease;
+}
 
 /* Popup Animation */
-
 @keyframes popup {
   from {
     transform: translateY(40px);
     opacity: 0;
   }
-
   to {
     transform: translateY(0);
     opacity: 1;
   }
 }
-
 
 /* Close Button */
 .login-box button.close {
@@ -3907,10 +3870,6 @@ section,
   font-weight: normal;
   font-style: normal;
   line-height: 1;
-  text-transform: none;
-  letter-spacing: normal;
-  white-space: nowrap;
-  direction: ltr;
   font-feature-settings: 'liga';
   -webkit-font-feature-settings: 'liga';
 }
@@ -3918,38 +3877,34 @@ section,
 .login-box button.close:hover {
   color: #C85A32;
 }
-/* Marlowby Brand Font */
 
+/* Marlowby Brand Font */
 .header .logo .sitename,
 .login-box h2 {
   font-family: 'Berkshire Swash', cursive !important;
   font-weight: 400;
 }
 
-
 /* Login Heading */
-
 .login-box h2 {
-  color: var(--marlowby-brown);
+  color: #3B281E;
   font-size: 30px;
-  margin-bottom: 10px;
+  margin: 0 0 10px;
 }
 
-
 /* Login Description */
-
 .login-box p {
-  color: var(--marlowby-brown);
+  color: #3B281E;
   margin-bottom: 25px;
 }
 
-
 /* Login Buttons */
-
 .login-box .google-btn,
 .login-box .login-btn,
 .login-box .signup-btn {
+  display: block;
   width: 100%;
+  box-sizing: border-box;
   padding: 14px;
   margin-top: 14px;
   border-radius: 10px;
@@ -3960,22 +3915,18 @@ section,
   transition: 0.25s;
 }
 
-
 /* Google Button */
-
 .login-box .google-btn {
   background: white;
-  color: var(--marlowby-brown);
+  color: #3B281E;
   border: 1px solid #D8C8B8;
 }
 
-
 /* Log In Button */
-
 .login-box .login-btn {
-  background: var(--marlowby-terracotta);
-  color: var(--marlowby-cream);
-  border: 1px solid var(--marlowby-terracotta);
+  background: #C85A32;
+  color: #FAF6F0;
+  border: 1px solid #C85A32;
 }
 
 .login-box .login-btn:hover {
@@ -3983,13 +3934,11 @@ section,
   transform: translateY(-2px);
 }
 
-
 /* Create Account Button */
-
 .login-box .signup-btn {
   background: transparent;
-  color: var(--marlowby-brown);
-  border: 1px solid var(--marlowby-gold);
+  color: #3B281E;
+  border: 1px solid #D9A036;
 }
 
 .login-box .signup-btn:hover {
@@ -3997,17 +3946,13 @@ section,
   transform: translateY(-2px);
 }
 
-
 /* Google Button Hover */
-
 .login-box .google-btn:hover {
   background: #F2E9DE;
   transform: translateY(-2px);
 }
 
-
 /* Divider */
-
 .login-box .divider {
   display: flex;
   align-items: center;
@@ -4024,41 +3969,37 @@ section,
   background: #D8C8B8;
 }
 
-
 /* Email & Password Inputs */
-
 .login-box input {
+  display: block;
   width: 100%;
+  box-sizing: border-box;
   padding: 14px;
   margin: 10px 0;
   border-radius: 10px;
   border: 1px solid #D8C8B8;
   background: white;
-  color: var(--marlowby-brown);
+  color: #3B281E;
   font-size: 15px;
 }
 
 .login-box input:focus {
   outline: none;
-  border-color: var(--marlowby-terracotta);
+  border-color: #C85A32;
   box-shadow: 0 0 0 2px rgba(200, 90, 50, 0.12);
 }
 
-
 /* Authentication Feedback */
-
 .login-box #auth-feedback {
   font-size: 13px;
   margin-top: 12px;
   margin-bottom: 0;
 }
 
-
 /* Mobile Styling */
-
 @media (max-width: 480px) {
   .login-box {
-    padding: 35px 24px;
+    padding: 40px 24px 30px;
   }
 
   .header .top-row .login-nav-link {
@@ -4066,3 +4007,6 @@ section,
     padding: 8px 12px;
   }
 }
+
+
+
