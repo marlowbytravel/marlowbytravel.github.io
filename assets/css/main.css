@@ -1086,6 +1086,7 @@ section,
   font-size: 0.9rem;
   padding: 11px 17px !important;
   box-shadow: none !important;
+  margin-top: 35px;
 }
 
 .hero .location-banner .live-dot {
@@ -2794,7 +2795,7 @@ section,
 /* Rectangular Location Banner & Live Tag */
 .location-banner {
   border-radius: 6px !important;
-  background-color: rgba(59, 40, 30, 0.4); /* Frosted glass espresso tint */
+  background-color: rgba(59, 40, 30, 0.4); 
   border: 1.5px solid var(--marlowby-gold);
   backdrop-filter: blur(4px);
   color: var(--marlowby-cream);
@@ -3725,6 +3726,7 @@ section,
 .month-card {
   width: 100%;
   max-width: 420px;
+  margin-top: 35px;
   background: var(--marlowby-cream);
   color: var(--marlowby-navy);
   border-radius: 4px;
