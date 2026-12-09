@@ -4006,6 +4006,15 @@ section,
     padding: 8px 12px;
   }
 }
+@media (max-width: 1199px) {
+  .header .top-row .login-nav-link {
+    padding: 7px 13px;
+    font-size: 13px;
+  }
 
+  .header .top-row {
+    gap: 10px;
+  }
+}
 
 
