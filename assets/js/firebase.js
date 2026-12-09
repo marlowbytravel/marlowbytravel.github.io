@@ -10,9 +10,20 @@ import {
   onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
-// Firebase configuration
+import {
+  getFirestore,
+  doc,
+  getDoc,
+  setDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+// ----------------------------------
+// FIREBASE CONFIGURATION
+// ----------------------------------
+
 const firebaseConfig = {
-  apiKey: "AIzaSyAVKxSwLwAAjO5XK6ePQuzdpw-2VG-J7f8",
+  apiKey:"AIzaSyAVKxSwLwAAjO5XK6ePQuzdpw-2VG-J7f8",
   authDomain: "marlowbytravel.firebaseapp.com",
   projectId: "marlowbytravel",
   storageBucket: "marlowbytravel.firebasestorage.app",
@@ -21,12 +32,19 @@ const firebaseConfig = {
   measurementId: "G-V27JCRM7WT"
 };
 
-// Initialize Firebase
+// ----------------------------------
+// INITIALIZE FIREBASE
+// ----------------------------------
+
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
+const db = getFirestore(app);
 const googleProvider = new GoogleAuthProvider();
 
-// Login popup elements
+// ----------------------------------
+// LOGIN POPUP ELEMENTS
+// ----------------------------------
+
 const overlay = document.getElementById("overlay");
 const openLogin = document.getElementById("open-login");
 const closeLogin = document.getElementById("close-login");
@@ -39,14 +57,17 @@ const emailInput = document.getElementById("login-email");
 const passwordInput = document.getElementById("login-password");
 const feedback = document.getElementById("auth-feedback");
 
-// Display feedback
 function showFeedback(message, isError = false) {
   if (!feedback) return;
+
   feedback.textContent = message;
   feedback.style.color = isError ? "#B3261E" : "#5E6B47";
 }
 
-// Open popup
+// ----------------------------------
+// OPEN AND CLOSE LOGIN POPUP
+// ----------------------------------
+
 if (openLogin && overlay) {
   openLogin.addEventListener("click", (e) => {
     e.preventDefault();
@@ -54,7 +75,6 @@ if (openLogin && overlay) {
   });
 }
 
-// Close popup
 function closePopup() {
   if (overlay) overlay.classList.remove("active");
 }
@@ -73,14 +93,20 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") closePopup();
 });
 
-// Google Sign In
+// ----------------------------------
+// GOOGLE SIGN IN
+// ----------------------------------
+
 if (googleButton) {
   googleButton.addEventListener("click", async () => {
     try {
       showFeedback("Connecting to Google...");
+
       await signInWithPopup(auth, googleProvider);
+
       showFeedback("Successfully signed in!");
       closePopup();
+
     } catch (error) {
       showFeedback(error.message, true);
       console.error("Google sign-in error:", error);
@@ -88,7 +114,10 @@ if (googleButton) {
   });
 }
 
-// Email and password login
+// ----------------------------------
+// EMAIL LOGIN
+// ----------------------------------
+
 if (loginButton) {
   loginButton.addEventListener("click", async () => {
     const email = emailInput?.value.trim();
@@ -101,9 +130,12 @@ if (loginButton) {
 
     try {
       showFeedback("Logging in...");
+
       await signInWithEmailAndPassword(auth, email, password);
+
       showFeedback("Successfully logged in!");
       closePopup();
+
     } catch (error) {
       showFeedback(error.message, true);
       console.error("Login error:", error);
@@ -111,7 +143,10 @@ if (loginButton) {
   });
 }
 
-// Create Account
+// ----------------------------------
+// CREATE ACCOUNT
+// ----------------------------------
+
 if (signupButton) {
   signupButton.addEventListener("click", async () => {
     const email = emailInput?.value.trim();
@@ -124,9 +159,12 @@ if (signupButton) {
 
     try {
       showFeedback("Creating your account...");
+
       await createUserWithEmailAndPassword(auth, email, password);
+
       showFeedback("Your account was created successfully!");
       closePopup();
+
     } catch (error) {
       showFeedback(error.message, true);
       console.error("Account creation error:", error);
@@ -134,10 +172,132 @@ if (signupButton) {
   });
 }
 
-// Monitor login status
+// ----------------------------------
+// SAVE CUSTOM MARLOWBY BOX
+// ----------------------------------
+
+const saveBoxButton = document.getElementById("save-box-btn");
+const saveFeedback = document.getElementById("save-feedback");
+
+function showSaveFeedback(message, isError = false) {
+  if (!saveFeedback) return;
+
+  saveFeedback.textContent = message;
+  saveFeedback.style.color = isError ? "#B3261E" : "#5E6B47";
+}
+
+function getBoxPreferences() {
+  const selectedFlavor = document.querySelector(
+    ".flavor-pill.active, .flavor-pill.selected, .flavor-pill[aria-pressed='true']"
+  );
+
+  const selectedDiets = document.querySelectorAll(
+    ".diet-pill.active, .diet-pill.selected, .diet-pill[aria-pressed='true']"
+  );
+
+  const addon = document.getElementById("addon-select");
+  const giftNote = document.getElementById("gift-note");
+  const tier = document.getElementById("summary-tier");
+
+  return {
+    flavor: selectedFlavor?.textContent.trim() || "",
+    addon: addon?.value || "",
+    diets: Array.from(selectedDiets).map(item => item.textContent.trim()),
+    giftNote: giftNote?.value.trim() || "",
+    recommendedTier: tier?.textContent.trim() || "",
+    updatedAt: serverTimestamp()
+  };
+}
+
+if (saveBoxButton) {
+  saveBoxButton.addEventListener("click", async () => {
+    const user = auth.currentUser;
+
+    if (!user) {
+      showSaveFeedback("Please sign in before saving your box.");
+
+      if (overlay) overlay.classList.add("active");
+      return;
+    }
+
+    try {
+      showSaveFeedback("Saving your box...");
+
+      const preferencesRef = doc(
+        db,
+        "users",
+        user.uid,
+        "preferences",
+        "current"
+      );
+
+      await setDoc(preferencesRef, getBoxPreferences());
+
+      showSaveFeedback("Your Marlowby box has been saved!");
+
+    } catch (error) {
+      console.error("Error saving box:", error);
+      showSaveFeedback("Couldn't save your box. Please try again.", true);
+    }
+  });
+}
+
+// ----------------------------------
+// LOAD SAVED CUSTOM BOX
+// ----------------------------------
+
+async function loadSavedBox(user) {
+  try {
+    const preferencesRef = doc(
+      db,
+      "users",
+      user.uid,
+      "preferences",
+      "current"
+    );
+
+    const snapshot = await getDoc(preferencesRef);
+
+    if (!snapshot.exists()) {
+      console.log("No saved box found.");
+      return;
+    }
+
+    const preferences = snapshot.data();
+
+    console.log("Saved Marlowby box:", preferences);
+
+    // Restore add-on
+    const addon = document.getElementById("addon-select");
+
+    if (addon && preferences.addon) {
+      addon.value = preferences.addon;
+      addon.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+
+    // Restore gift note
+    const giftNote = document.getElementById("gift-note");
+
+    if (giftNote) {
+      giftNote.value = preferences.giftNote || "";
+      giftNote.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+
+    showSaveFeedback("Your saved box was found!");
+
+  } catch (error) {
+    console.error("Error loading saved box:", error);
+  }
+}
+
+// ----------------------------------
+// AUTHENTICATION STATE
+// ----------------------------------
+
 onAuthStateChanged(auth, (user) => {
   if (user) {
     console.log("Logged in:", user.email);
+    loadSavedBox(user);
   } else {
     console.log("No user is currently signed in.");
   }
