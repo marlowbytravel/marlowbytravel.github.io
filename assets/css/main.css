@@ -4030,4 +4030,45 @@ section,
     display: block;
   }
 }
+/* Marlowby Account Menu */
+.account-menu {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
 
+.account-name {
+  font-family: var(--heading-font);
+  color: var(--marlowby-brown);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Sign-out button */
+.sign-out-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--marlowby-terracotta);
+  border-radius: 50%;
+  background: var(--marlowby-terracotta);
+  color: var(--marlowby-cream);
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.sign-out-btn:hover {
+  background: var(--marlowby-gold);
+  border-color: var(--marlowby-gold);
+  color: var(--marlowby-brown);
+  transform: translateY(-2px);
+}
+
+.sign-out-btn:focus-visible {
+  outline: 2px solid var(--marlowby-gold);
+  outline-offset: 3px;
+}
