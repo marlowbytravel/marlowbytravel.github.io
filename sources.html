@@ -13,7 +13,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 
-  <!-- Bootstrap -->
   <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
   <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
 
@@ -21,78 +20,58 @@
   <link href="assets/css/main.css" rel="stylesheet">
 
   <style>
-    /* =================================
-       SOURCES PAGE HEADER
-    ================================= */
+   <!-- Marlowby Header -->
+<header class="sources-header">
+  <div class="sources-topbar container">
 
-    .sources-header {
-      background: #FAF6F0;
-      padding: 18px 0;
-    }
+    <!-- Logo -->
+    <a href="index.html" class="sources-logo">
+      <img src="assets/img/marlowby-icon.png" alt="Marlowby logo">
+      <span>Marlowby</span>
+    </a>
 
-    .sources-header .logo {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-    }
+    <!-- Right Side -->
+    <div class="sources-header-actions">
 
-    .sources-header .logo img {
-      width: 48px;
-      height: 48px;
-      object-fit: contain;
-    }
+      <a href="YOUR_INSTAGRAM_URL" aria-label="Instagram">
+        <i class="bi bi-instagram"></i>
+      </a>
 
-    .sources-header .sitename {
-      font-family: 'Berkshire Swash', cursive;
-      font-size: 32px;
-      color: #3B281E;
-    }
+      <a href="index.html#open-login" aria-label="Account">
+        <i class="bi bi-person"></i>
+      </a>
+
+      <a href="index.html" class="sources-greeting">
+        Hi, there
+      </a>
+
+      <a href="index.html" aria-label="Sign out">
+        <i class="bi bi-box-arrow-right"></i>
+      </a>
+
+    </div>
+
+  </div>
+</header>
 
 
-    /* =================================
-       ORIGINAL-STYLE NAVIGATION
-    ================================= */
+<!-- Navigation Bar -->
+<div class="sources-nav-wrap">
 
-    .sources-page .nav-wrap {
-      background: #3B281E;
-      border-top: 1px solid rgba(59, 40, 30, 0.12);
-      border-bottom: 1px solid rgba(59, 40, 30, 0.12);
-      position: relative;
-      z-index: 10;
-    }
+  <div class="container d-flex justify-content-center">
 
-    .sources-page .navmenu {
-      padding: 0;
-    }
+    <nav class="sources-navmenu">
+      <ul>
+        <li><a href="index.html#hero">Home</a></li>
+        <li><a href="index.html#how-it-works">How It Works</a></li>
+        <li><a href="index.html#cities">Cities</a></li>
+        <li><a href="index.html#pricing">Pricing</a></li>
+      </ul>
+    </nav>
 
-    .sources-page .navmenu ul {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 30px;
-      margin: 0;
-      padding: 13px 0;
-      list-style: none;
-    }
+  </div>
 
-    .sources-page .navmenu a {
-      color: #3B281E;
-      font-family: 'Source Sans 3', sans-serif;
-      font-size: 16px;
-      font-weight: 600;
-      text-decoration: none;
-      transition: color 0.3s ease;
-    }
-
-    .sources-page .navmenu a:hover {
-      color: #C85A32;
-    }
-
-    .sources-page .mobile-nav-toggle {
-      display: none;
-    }
-
+</div>
 
     /* =================================
        CREAM TITLE BANNER
