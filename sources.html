@@ -11,20 +11,22 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 
-  <!-- Vendor CSS -->
+  <!-- Bootstrap -->
   <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
   <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
 
-  <!-- Original Marlowby CSS -->
+  <!-- Marlowby Stylesheet -->
   <link href="assets/css/main.css" rel="stylesheet">
 
   <style>
-    /* Sources page only */
+    /* =================================
+       SOURCES PAGE HEADER
+    ================================= */
 
     .sources-header {
-      background: var(--marlowby-brown, #3B281E);
+      background: #FAF6F0;
       padding: 18px 0;
     }
 
@@ -44,37 +46,98 @@
     .sources-header .sitename {
       font-family: 'Berkshire Swash', cursive;
       font-size: 32px;
-      color: var(--marlowby-cream, #FAF6F0);
+      color: #3B281E;
     }
 
+
+    /* =================================
+       ORIGINAL-STYLE NAVIGATION
+    ================================= */
+
+    .sources-page .nav-wrap {
+      background: #FAF6F0;
+      border-top: 1px solid rgba(59, 40, 30, 0.12);
+      border-bottom: 1px solid rgba(59, 40, 30, 0.12);
+      position: relative;
+      z-index: 10;
+    }
+
+    .sources-page .navmenu {
+      padding: 0;
+    }
+
+    .sources-page .navmenu ul {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 30px;
+      margin: 0;
+      padding: 13px 0;
+      list-style: none;
+    }
+
+    .sources-page .navmenu a {
+      color: #3B281E;
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .sources-page .navmenu a:hover {
+      color: #C85A32;
+    }
+
+    .sources-page .mobile-nav-toggle {
+      display: none;
+    }
+
+
+    /* =================================
+       CREAM TITLE BANNER
+    ================================= */
+
     .sources-hero {
-      background: var(--marlowby-cream, #FAF6F0);
-      padding: 65px 20px 35px;
+      width: 100%;
+      background-color: #FAF6F0;
+      padding: 75px 20px 65px;
       text-align: center;
+      border-top: 1px solid #E9DED0;
+      border-bottom: 1px solid #E9DED0;
     }
 
     .sources-hero h1 {
+      color: #3B281E;
       font-family: 'Playfair Display', serif;
+      font-size: 42px;
       font-weight: 700;
-      margin: 12px 0;
+      margin: 15px 0;
     }
 
     .sources-hero .subtitle {
-      color: var(--marlowby-terracotta, #C85A32);
+      color: #C85A32;
       letter-spacing: 3px;
       text-transform: uppercase;
       font-weight: 600;
     }
 
     .sources-hero p {
+      color: #3B281E;
       max-width: 700px;
       margin: 0 auto;
+      font-size: 17px;
     }
+
+
+    /* =================================
+       SOURCES CONTENT
+    ================================= */
 
     .sources-main {
       max-width: 950px;
       margin: 0 auto;
-      padding: 35px 25px 45px;
+      padding: 50px 25px 35px;
     }
 
     .source-section {
@@ -84,7 +147,7 @@
     }
 
     .source-section h2 {
-      color: var(--marlowby-terracotta, #C85A32);
+      color: #C85A32;
       font-family: 'Playfair Display', serif;
       font-weight: 700;
       font-size: 27px;
@@ -92,7 +155,7 @@
     }
 
     .source-section h3 {
-      color: var(--marlowby-brown, #3B281E);
+      color: #3B281E;
       font-family: 'Playfair Display', serif;
       font-size: 20px;
       font-weight: 600;
@@ -103,38 +166,85 @@
       margin: 13px 0;
       padding-left: 28px;
       text-indent: -28px;
+      line-height: 1.7;
       overflow-wrap: anywhere;
     }
 
     .citation a {
-      color: var(--marlowby-terracotta, #C85A32);
+      color: #C85A32;
       text-decoration: underline;
       text-underline-offset: 3px;
     }
 
     .citation a:hover {
-      color: var(--marlowby-brown, #3B281E);
+      color: #3B281E;
     }
+
+
+    /* =================================
+       BACK TO HOME
+    ================================= */
 
     .back-home {
       text-align: center;
-      padding: 15px 20px 55px;
+      padding: 15px 20px 60px;
     }
 
     .back-home a {
-      color: var(--marlowby-terracotta, #C85A32);
+      color: #C85A32;
       font-weight: 600;
       font-size: 17px;
       text-decoration: none;
     }
 
     .back-home a:hover {
-      color: var(--marlowby-gold, #D4AF37);
+      color: #D4AF37;
+    }
+
+
+    /* =================================
+       MOBILE RESPONSIVENESS
+    ================================= */
+
+    @media (max-width: 1199px) {
+      .sources-page .navmenu ul {
+        display: none;
+      }
+
+      .sources-page .mobile-nav-toggle {
+        display: block;
+        font-size: 28px;
+        color: #3B281E;
+        cursor: pointer;
+        padding: 10px 0;
+      }
+
+      .sources-page .navmenu.navmenu-mobile ul {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #FAF6F0;
+        padding: 20px;
+        border-top: 1px solid #E9DED0;
+      }
     }
 
     @media (max-width: 767px) {
       .sources-header .sitename {
         font-size: 27px;
+      }
+
+      .sources-hero {
+        padding: 55px 20px 45px;
+      }
+
+      .sources-hero h1 {
+        font-size: 34px;
       }
 
       .sources-main {
@@ -143,25 +253,36 @@
       }
     }
   </style>
+
 </head>
 
-<body>
+<body class="sources-page">
 
-  <!-- Marlowby Header -->
+  <!-- =================================
+       MARLOWBY HEADER
+  ================================= -->
+
   <header class="sources-header">
     <div class="container">
+
       <a href="index.html" class="logo">
         <img src="assets/img/marlowby-icon.png" alt="Marlowby logo">
         <span class="sitename">Marlowby</span>
       </a>
+
     </div>
   </header>
 
-  <!-- Original Navigation Structure -->
+
+  <!-- =================================
+       ORIGINAL NAVIGATION STRUCTURE
+  ================================= -->
+
   <div class="nav-wrap">
     <div class="container d-flex justify-content-center position-relative">
 
       <nav id="navmenu" class="navmenu">
+
         <ul>
           <li><a href="index.html#hero">Home</a></li>
           <li><a href="index.html#how-it-works">How It Works</a></li>
@@ -170,17 +291,25 @@
         </ul>
 
         <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+
       </nav>
 
     </div>
   </div>
 
+
   <main>
 
-    <!-- Page Title -->
+    <!-- =================================
+         CREAM TITLE BANNER
+    ================================= -->
+
     <section class="sources-hero">
+
       <div class="container">
+
         <span class="subtitle">Behind Every Journey</span>
+
         <h1><strong>Sources & Credits</strong></h1>
 
         <p>
@@ -188,13 +317,22 @@
           are inspired by research, local resources, and creative tools.
           Explore the sources behind Marlowby.
         </p>
+
       </div>
+
     </section>
+
+
+    <!-- =================================
+         SOURCES AND CITATIONS
+    ================================= -->
 
     <div class="sources-main">
 
-      <!-- Website Design and Development -->
+
+      <!-- WEBSITE DESIGN -->
       <section class="source-section">
+
         <h2>Website Design & Development</h2>
 
         <p class="citation">
@@ -250,13 +388,17 @@
           Marlowby logo and visual identity.
           Original branding created for the Marlowby website.
         </p>
+
       </section>
 
-      <!-- City Travel Guides -->
+
+      <!-- CITY TRAVEL GUIDES -->
       <section class="source-section">
+
         <h2>City Travel Guides</h2>
 
-        <!-- Austin -->
+
+        <!-- AUSTIN -->
         <h3>Austin, Texas</h3>
 
         <p class="citation">
@@ -271,7 +413,8 @@
           <a href="https://www.tasteatlas.com/best-dishes-in-austin" target="_blank" rel="noopener">TasteAtlas</a>.
         </p>
 
-        <!-- Chicago -->
+
+        <!-- CHICAGO -->
         <h3>Chicago, Illinois</h3>
 
         <p class="citation">
@@ -286,7 +429,8 @@
           <a href="https://www.choosechicago.com/articles/shopping-and-fashion/chicago-shopping-markets-fashion-events/" target="_blank" rel="noopener">Choose Chicago</a>.
         </p>
 
-        <!-- New Orleans -->
+
+        <!-- NEW ORLEANS -->
         <h3>New Orleans, Louisiana</h3>
 
         <p class="citation">
@@ -301,7 +445,8 @@
           <a href="https://www.tasteatlas.com/best-dishes-in-new-orleans" target="_blank" rel="noopener">TasteAtlas</a>.
         </p>
 
-        <!-- New York -->
+
+        <!-- NEW YORK -->
         <h3>New York, New York</h3>
 
         <p class="citation">
@@ -340,7 +485,8 @@
           <a href="https://www.metmuseum.org/plan-your-visit" target="_blank" rel="noopener">The Met</a>.
         </p>
 
-        <!-- Portland -->
+
+        <!-- PORTLAND -->
         <h3>Portland, Oregon</h3>
 
         <p class="citation">
@@ -349,7 +495,8 @@
           <a href="https://www.tasteatlas.com/best-dishes-in-portland-oregon" target="_blank" rel="noopener">TasteAtlas</a>.
         </p>
 
-        <!-- St. Charles -->
+
+        <!-- ST CHARLES -->
         <h3>St. Charles, Missouri</h3>
 
         <p class="citation">
@@ -366,8 +513,10 @@
 
       </section>
 
-      <!-- Additional City Sources -->
+
+      <!-- ADDITIONAL CITIES -->
       <section class="source-section">
+
         <h2>Additional City Sources</h2>
 
         <p>
@@ -375,18 +524,27 @@
           cities featured in Marlowby's travel guides will be added here
           as the research list is finalized.
         </p>
+
       </section>
 
     </div>
 
   </main>
 
-  <!-- Back to Home -->
+
+  <!-- =================================
+       BACK TO HOME
+  ================================= -->
+
   <div class="back-home">
     <a href="index.html">← Back to Home</a>
   </div>
 
-  <!-- Original Marlowby Footer -->
+
+  <!-- =================================
+       ORIGINAL MARLOWBY FOOTER
+  ================================= -->
+
   <footer id="footer" class="footer dark-background">
 
     <div class="container">
@@ -394,6 +552,7 @@
 
         <!-- Marlowby Introduction -->
         <div class="col-lg-4">
+
           <div class="footer-content">
 
             <a href="index.html" class="logo d-flex align-items-center mb-4">
@@ -407,28 +566,39 @@
             </p>
 
             <div class="newsletter-form">
+
               <h5>Stay Updated</h5>
+
               <p>Get updates about upcoming destinations and boxes.</p>
 
-              <!-- Connect to a working signup service before launch -->
+              <!-- Connect this form to a working signup service before launch -->
               <form action="#" method="post">
+
                 <div class="input-group">
+
                   <input type="email" name="email" class="form-control"
                     placeholder="Enter your email" required>
 
                   <button type="submit" class="btn-subscribe">
                     <i class="bi bi-send"></i>
                   </button>
+
                 </div>
+
               </form>
+
             </div>
 
           </div>
+
         </div>
+
 
         <!-- Explore -->
         <div class="col-lg-2 col-6">
+
           <div class="footer-links">
+
             <h4>Explore</h4>
 
             <ul>
@@ -438,12 +608,17 @@
               <li><a href="index.html#cities"><i class="bi bi-chevron-right"></i> Explore Cities</a></li>
               <li><a href="index.html#custom-box"><i class="bi bi-chevron-right"></i> What's Inside</a></li>
             </ul>
+
           </div>
+
         </div>
+
 
         <!-- Community -->
         <div class="col-lg-2 col-6">
+
           <div class="footer-links">
+
             <h4>Community</h4>
 
             <ul>
@@ -452,15 +627,21 @@
               <li><a href="index.html#contact"><i class="bi bi-chevron-right"></i> Contact</a></li>
               <li><a href="sources.html"><i class="bi bi-chevron-right"></i> Sources & Credits</a></li>
             </ul>
+
           </div>
+
         </div>
+
 
         <!-- Contact -->
         <div class="col-lg-4">
+
           <div class="footer-contact">
+
             <h4>Let's Connect</h4>
 
             <div class="contact-item">
+
               <div class="contact-icon">
                 <i class="bi bi-envelope"></i>
               </div>
@@ -468,45 +649,75 @@
               <div class="contact-info">
                 <p>info@marlowby.com</p>
               </div>
+
             </div>
 
             <p>
               Have a city, maker, or product we should discover?
               We'd love to hear from you!
             </p>
+
           </div>
+
         </div>
 
       </div>
     </div>
 
+
     <!-- Footer Bottom -->
     <div class="footer-bottom">
+
       <div class="container">
+
         <div class="row align-items-center">
 
           <div class="col-lg-6">
+
             <div class="copyright">
+
               <p>
                 © <span>Copyright</span>
                 <strong class="px-1 sitename">Marlowby</strong>
                 <span>All Rights Reserved</span>
               </p>
+
             </div>
+
           </div>
 
           <div class="col-lg-6">
+
             <div class="footer-bottom-links">
               <a href="index.html#privacy">Privacy Policy</a>
               <a href="index.html#terms">Terms of Service</a>
             </div>
+
           </div>
 
         </div>
+
       </div>
+
     </div>
 
   </footer>
+
+
+  <!-- Mobile Navigation Toggle -->
+  <script>
+    const mobileToggle = document.querySelector('.mobile-nav-toggle');
+    const navMenu = document.querySelector('#navmenu');
+
+    if (mobileToggle && navMenu) {
+      mobileToggle.addEventListener('click', function () {
+        navMenu.classList.toggle('navmenu-mobile');
+
+        this.classList.toggle('bi-list');
+        this.classList.toggle('bi-x');
+      });
+    }
+  </script>
 
 </body>
 </html>
