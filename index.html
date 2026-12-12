@@ -37,76 +37,81 @@
 <body class="index-page">
 
   
+
 <header id="header" class="header fixed-top">
-  <div class="container-fluid container-xl position-relative">
+  <div class="container-fluid container-xl">
 
-    <!-- Top Row: Logo, Instagram, Mobile Menu -->
-    <div class="top-row d-flex align-items-center justify-content-between">
+    <div class="top-row">
 
+      <!-- Logo -->
       <a href="index.html" class="logo d-flex align-items-center">
         <img src="assets/img/marlowby-icon.png" alt="Marlowby Travel logo">
         <h1 class="sitename">Marlowby</h1>
       </a>
 
-      <!-- Instagram stays outside the hamburger -->
+      <!-- Desktop and mobile header controls -->
       <div class="header-account">
-        <div class="social-links">
-          <a href="#" class="instagram" aria-label="Instagram">
-            <i class="bi bi-instagram"></i>
-          </a>
+
+        <!-- Instagram stays outside the navigation -->
+        <a href="#" class="instagram-link" aria-label="Instagram">
+          <i class="bi bi-instagram"></i>
+        </a>
+
+        <!-- Desktop account controls -->
+        <a href="#" id="open-login" class="login-nav-link">
+          Sign In
+        </a>
+
+        <div id="account-menu" class="account-menu" hidden>
+          <span class="account-name">
+            <i class="bi bi-person"></i>
+            <span id="account-name"></span>
+          </span>
+
+          <button
+            type="button"
+            id="sign-out-btn"
+            class="sign-out-btn"
+            aria-label="Sign out">
+            <i class="bi bi-box-arrow-right"></i>
+          </button>
         </div>
+
       </div>
 
+      <!-- Navigation -->
+      <nav id="navmenu" class="navmenu">
+
+        <ul>
+          <li><a href="#hero" class="active">Home</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="#cities">Cities</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+
+          <!-- Mobile-only account controls -->
+          <li class="mobile-account-item">
+            <a href="#" id="mobile-open-login">Sign In</a>
+          </li>
+
+          <li class="mobile-account-item">
+            <div id="mobile-account-menu" class="mobile-account-menu" hidden>
+              <span id="mobile-account-name"></span>
+
+              <button
+                type="button"
+                id="mobile-sign-out-btn"
+                aria-label="Sign out">
+                <i class="bi bi-box-arrow-right"></i>
+              </button>
+            </div>
+          </li>
+        </ul>
+
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+
+      </nav>
+
     </div>
-
-    <!-- Navigation -->
-    <div class="nav-wrap">
-      <div class="container d-flex justify-content-center position-relative">
-
-        <nav id="navmenu" class="navmenu">
-
-          <ul>
-            <li><a href="#hero" class="active">Home</a></li>
-            <li><a href="#how-it-works">How It Works</a></li>
-            <li><a href="#cities">Cities</a></li>
-            <li><a href="#pricing">Pricing</a></li>
-
-            <!-- Sign In -->
-            <li class="nav-account-item">
-              <a href="#" id="open-login" class="login-nav-link">
-                Sign In
-              </a>
-            </li>
-
-            <!-- Signed-in Account -->
-            <li class="nav-account-item">
-              <div id="account-menu" class="account-menu" hidden>
-
-                <span class="account-name">
-                  <i class="bi bi-person"></i>
-                  <span id="account-name"></span>
-                </span>
-
-                <button
-                  type="button"
-                  id="sign-out-btn"
-                  class="sign-out-btn"
-                  aria-label="Sign out">
-                  <i class="bi bi-box-arrow-right"></i>
-                </button>
-
-              </div>
-            </li>
-
-          </ul>
-
-          <!-- Hamburger -->
-          <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
-
-        </nav>
-      </div>
-    </div>
-
   </div>
 </header>
 
