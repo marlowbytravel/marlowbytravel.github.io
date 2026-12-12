@@ -4104,7 +4104,22 @@ section,
     #header .account-menu[hidden] {
         display: none !important;
     }
+  /* Instagram icon: cream */
+    .header-account .instagram-link {
+        color: var(--marlowby-cream) !important;
+    }
+
+/* Make the navigation's light background span the full screen */
+    #header .nav-wrap {
+        width: 100vw;
+        margin-left: calc(50% - 50vw);
+    }
+
+    #header .nav-wrap > .container {
+        width: 100%;
+        max-width: 100%;
 }
+
 
 }
 
