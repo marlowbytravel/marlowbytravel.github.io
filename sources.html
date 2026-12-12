@@ -13,6 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 
+  <!-- Bootstrap -->
   <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
   <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
 
@@ -20,58 +21,115 @@
   <link href="assets/css/main.css" rel="stylesheet">
 
   <style>
-   <!-- Marlowby Header -->
-<header class="sources-header">
-  <div class="sources-topbar container">
 
-    <!-- Logo -->
-    <a href="index.html" class="sources-logo">
-      <img src="assets/img/marlowby-icon.png" alt="Marlowby logo">
-      <span>Marlowby</span>
-    </a>
+    /* =================================
+       GENERAL PAGE STYLES
+    ================================= */
 
-    <!-- Right Side -->
-    <div class="sources-header-actions">
-
-      <a href="YOUR_INSTAGRAM_URL" aria-label="Instagram">
-        <i class="bi bi-instagram"></i>
-      </a>
-
-      <a href="index.html#open-login" aria-label="Account">
-        <i class="bi bi-person"></i>
-      </a>
-
-      <a href="index.html" class="sources-greeting">
-        Hi, there
-      </a>
-
-      <a href="index.html" aria-label="Sign out">
-        <i class="bi bi-box-arrow-right"></i>
-      </a>
-
-    </div>
-
-  </div>
-</header>
+    .sources-page {
+      background: #FAF6F0;
+      color: #3B281E;
+      font-family: 'Source Sans 3', sans-serif;
+    }
 
 
-<!-- Navigation Bar -->
-<div class="sources-nav-wrap">
+    /* =================================
+       TOP HEADER
+    ================================= */
 
-  <div class="container d-flex justify-content-center">
+    .sources-header {
+      background: #3B281E;
+      width: 100%;
+      padding: 18px 0;
+    }
 
-    <nav class="sources-navmenu">
-      <ul>
-        <li><a href="index.html#hero">Home</a></li>
-        <li><a href="index.html#how-it-works">How It Works</a></li>
-        <li><a href="index.html#cities">Cities</a></li>
-        <li><a href="index.html#pricing">Pricing</a></li>
-      </ul>
-    </nav>
+    .sources-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
 
-  </div>
+    /* Logo */
 
-</div>
+    .sources-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .sources-logo img {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+    }
+
+    .sources-logo span {
+      font-family: 'Berkshire Swash', cursive;
+      font-size: 34px;
+      color: #FAF6F0;
+    }
+
+    /* Right-side header icons */
+
+    .sources-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .sources-header-actions a {
+      color: #FAF6F0;
+      text-decoration: none;
+      font-size: 21px;
+      transition: color 0.3s ease;
+    }
+
+    .sources-header-actions a:hover {
+      color: #D4AF37;
+    }
+
+    .sources-header-actions .sources-greeting {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+
+    /* =================================
+       BOTTOM NAVIGATION BAR
+    ================================= */
+
+    .sources-nav-wrap {
+      background: #49392E;
+      width: 100%;
+      border-top: 1px solid rgba(250, 246, 240, 0.12);
+    }
+
+    .sources-navmenu ul {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      list-style: none;
+      margin: 0;
+      padding: 22px 0;
+    }
+
+    .sources-navmenu a {
+      color: #FAF6F0;
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .sources-navmenu a:hover {
+      color: #D4AF37;
+    }
+
 
     /* =================================
        CREAM TITLE BANNER
@@ -185,37 +243,42 @@
        MOBILE RESPONSIVENESS
     ================================= */
 
-    @media (max-width: 1199px) {
-      .sources-page .navmenu ul {
-        display: none;
-      }
-
-      .sources-page .mobile-nav-toggle {
-        display: block;
-        font-size: 28px;
-        color: #3B281E;
-        cursor: pointer;
-        padding: 10px 0;
-      }
-
-      .sources-page .navmenu.navmenu-mobile ul {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 15px;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        background: #FAF6F0;
-        padding: 20px;
-        border-top: 1px solid #E9DED0;
-      }
-    }
-
     @media (max-width: 767px) {
-      .sources-header .sitename {
+
+      .sources-topbar {
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+
+      .sources-logo img {
+        width: 43px;
+        height: 43px;
+      }
+
+      .sources-logo span {
         font-size: 27px;
+      }
+
+      .sources-header-actions {
+        gap: 12px;
+      }
+
+      .sources-header-actions a {
+        font-size: 18px;
+      }
+
+      .sources-header-actions .sources-greeting {
+        font-size: 15px;
+      }
+
+      .sources-navmenu ul {
+        gap: 18px;
+        flex-wrap: wrap;
+        padding: 16px 12px;
+      }
+
+      .sources-navmenu a {
+        font-size: 15px;
       }
 
       .sources-hero {
@@ -231,36 +294,68 @@
         padding-right: 20px;
       }
     }
+
   </style>
 
 </head>
 
+
 <body class="sources-page">
 
+
   <!-- =================================
-       MARLOWBY HEADER
+       MARLOWBY TOP HEADER
   ================================= -->
 
   <header class="sources-header">
-    <div class="container">
 
-      <a href="index.html" class="logo">
+    <div class="sources-topbar container">
+
+      <!-- Logo -->
+      <a href="index.html" class="sources-logo">
+
         <img src="assets/img/marlowby-icon.png" alt="Marlowby logo">
-        <span class="sitename">Marlowby</span>
+
+        <span>Marlowby</span>
+
       </a>
 
+
+      <!-- Right-side icons -->
+      <div class="sources-header-actions">
+
+        <a href="#" aria-label="Instagram" title="Instagram">
+          <i class="bi bi-instagram"></i>
+        </a>
+
+        <a href="index.html#open-login" aria-label="Account" title="Account">
+          <i class="bi bi-person"></i>
+        </a>
+
+        <a href="index.html#open-login" class="sources-greeting">
+          Hi, Hamsika
+        </a>
+
+        <a href="index.html" aria-label="Sign out" title="Sign out">
+          <i class="bi bi-box-arrow-right"></i>
+        </a>
+
+      </div>
+
     </div>
+
   </header>
 
 
   <!-- =================================
-       ORIGINAL NAVIGATION STRUCTURE
+       MARLOWBY NAVIGATION
   ================================= -->
 
-  <div class="nav-wrap">
-    <div class="container d-flex justify-content-center position-relative">
+  <div class="sources-nav-wrap">
 
-      <nav id="navmenu" class="navmenu">
+    <div class="container d-flex justify-content-center">
+
+      <nav class="sources-navmenu">
 
         <ul>
           <li><a href="index.html#hero">Home</a></li>
@@ -269,15 +364,15 @@
           <li><a href="index.html#pricing">Pricing</a></li>
         </ul>
 
-        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
-
       </nav>
 
     </div>
+
   </div>
 
 
   <main>
+
 
     <!-- =================================
          CREAM TITLE BANNER
@@ -300,6 +395,7 @@
       </div>
 
     </section>
+
 
 
     <!-- =================================
@@ -369,6 +465,7 @@
         </p>
 
       </section>
+
 
 
       <!-- CITY TRAVEL GUIDES -->
@@ -493,6 +590,7 @@
       </section>
 
 
+
       <!-- ADDITIONAL CITIES -->
       <section class="source-section">
 
@@ -511,13 +609,17 @@
   </main>
 
 
+
   <!-- =================================
        BACK TO HOME
   ================================= -->
 
   <div class="back-home">
+
     <a href="index.html">← Back to Home</a>
+
   </div>
+
 
 
   <!-- =================================
@@ -527,7 +629,9 @@
   <footer id="footer" class="footer dark-background">
 
     <div class="container">
+
       <div class="row gy-5">
+
 
         <!-- Marlowby Introduction -->
         <div class="col-lg-4">
@@ -573,6 +677,7 @@
         </div>
 
 
+
         <!-- Explore -->
         <div class="col-lg-2 col-6">
 
@@ -593,6 +698,7 @@
         </div>
 
 
+
         <!-- Community -->
         <div class="col-lg-2 col-6">
 
@@ -610,6 +716,7 @@
           </div>
 
         </div>
+
 
 
         <!-- Contact -->
@@ -641,7 +748,9 @@
         </div>
 
       </div>
+
     </div>
+
 
 
     <!-- Footer Bottom -->
@@ -682,21 +791,6 @@
 
   </footer>
 
-
-  <!-- Mobile Navigation Toggle -->
-  <script>
-    const mobileToggle = document.querySelector('.mobile-nav-toggle');
-    const navMenu = document.querySelector('#navmenu');
-
-    if (mobileToggle && navMenu) {
-      mobileToggle.addEventListener('click', function () {
-        navMenu.classList.toggle('navmenu-mobile');
-
-        this.classList.toggle('bi-list');
-        this.classList.toggle('bi-x');
-      });
-    }
-  </script>
 
 </body>
 </html>
