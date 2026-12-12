@@ -269,5 +269,15 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 });
+const contactForm = document.querySelector("#contact-form");
 
+if (contactForm) {
+  contactForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    alert("Thank you for contacting Marlowby! Your message has been received.");
+
+    contactForm.reset();
+  });
+}
 
