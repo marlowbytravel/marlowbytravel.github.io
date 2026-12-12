@@ -1757,6 +1757,286 @@ if (document.readyState === "loading") {
 
 <!-- Firebase -->
 <script type="module" src="assets/js/firebase.js"></script>
+<!-- ===== Marlowby preorder pop-up (demo, no payment) ===== -->
+<style>
+.pre-overlay{position:fixed;inset:0;z-index:200000;background:rgba(59,40,30,.65);display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:4vh 16px}
+.pre-overlay.open{display:flex}
+.pre-panel{background:var(--marlowby-cream,#FAF6F0);color:var(--marlowby-brown,#3B281E);width:100%;max-width:1180px;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.45);overflow:hidden;font-family:var(--default-font,"Source Sans 3",system-ui,sans-serif)}
+.pre-head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 32px;border-bottom:1px solid #e4d8ca}
+.pre-eyebrow{font-size:.8rem;letter-spacing:2px;text-transform:uppercase;color:var(--marlowby-terracotta,#C85A32)}
+.pre-title{font-family:var(--heading-font,"Playfair Display",serif);font-weight:300;font-size:2.2rem;margin:4px 0 0;color:var(--marlowby-brown,#3B281E);line-height:1.15}
+.pre-close{background:none;border:0;font-size:2rem;line-height:1;cursor:pointer;color:var(--marlowby-brown,#3B281E);padding:4px 10px}
+.pre-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;padding:26px 32px 32px}
+.pre-card{background:#f5efe8;border:1px solid #e4d8ca;border-radius:6px;padding:32px 36px}
+.pre-card.pre-sum{border-top:3px solid #c85028;display:flex;flex-direction:column;justify-content:space-between;gap:22px}
+.pre-step{margin-bottom:24px}
+.pre-label{display:block;font-size:.95rem;font-weight:500;color:#2c241e;margin-bottom:10px}
+.pre-hint{font-size:.85rem;color:rgba(59,40,30,.65);margin:-4px 0 10px}
+.pre-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.pre-perk{background:#c85028;color:#fff;font-size:.72rem;font-weight:500;letter-spacing:.5px;text-transform:uppercase;padding:4px 10px;border-radius:4px}
+.pre-flavors{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pre-diets{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pre-pill{background:#fbf8f4;border:1px solid #dcd0c2;border-radius:6px;padding:12px 14px;font-size:.9rem;color:#2c241e;cursor:pointer;text-align:center;font-family:inherit}
+.pre-pill.active{background:#c85028;border-color:#c85028;color:#fff;font-weight:500}
+.pre-diet{display:flex;align-items:center;justify-content:center;gap:7px;font-size:.86rem;padding:10px 8px}
+.pre-diet svg{width:13px;height:13px}
+.pre-diet.active{background:#fdf3ef;border-color:#c85028;color:#c85028;font-weight:500}
+.pre-input,.pre-select{width:100%;box-sizing:border-box;background:#fbf8f4;border:1px solid #dcd0c2;border-radius:6px;padding:12px 14px;font-size:.95rem;color:#2c241e;font-family:inherit}
+.pre-select:disabled{background:#efe8df;color:#9a8c80}
+.pre-input.bad{border-color:#b3261e;background:#fff5f4}
+.pre-err{color:#b3261e;font-size:.8rem;margin-top:4px;min-height:1em}
+.pre-fields{border-top:1px solid #e4d8ca;padding-top:22px}
+.pre-two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pre-three{display:grid;grid-template-columns:1.4fr .7fr .9fr;gap:14px}
+.pre-f{margin-bottom:12px}
+.pre-f label{display:block;font-size:.88rem;font-weight:500;margin-bottom:5px;color:#2c241e}
+.pre-badge{display:inline-block;font-size:.72rem;letter-spacing:1px;text-transform:uppercase;color:#c85028;border:1px solid #e4d8ca;background:#fbf8f4;padding:5px 12px;border-radius:4px;margin-bottom:16px}
+.pre-sumtitle{font-family:var(--heading-font,"Playfair Display",serif);font-weight:400;font-size:1.55rem;color:#2c241e;margin:0 0 8px}
+.pre-sub{font-size:.92rem;color:rgba(59,40,30,.7);margin:0 0 14px;line-height:1.5}
+.pre-list{list-style:none;margin:0;padding:0;border-top:1px solid #e4d8ca}
+.pre-list li{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid #e4d8ca;font-size:.93rem}
+.pre-list li:last-child{border-bottom:0}
+.pre-list .k{color:rgba(59,40,30,.6)}
+.pre-list .v{text-align:right;color:#2c241e}
+.pre-list .v.acc{color:#c85028}
+.pre-price{margin-top:16px;background:#fbf8f4;border:1px solid #e4d8ca;border-radius:6px;padding:14px 16px;display:flex;flex-direction:column;gap:7px;font-size:.95rem}
+.pre-price div{display:flex;justify-content:space-between}
+.pre-price .tot{border-top:2px solid var(--marlowby-brown,#3B281E);padding-top:9px;margin-top:2px;font-weight:700;font-size:1.1rem}
+.pre-note{font-size:.84rem;color:rgba(59,40,30,.7);margin:10px 0 0;line-height:1.5}
+.pre-buy{width:100%;background:#c85028;color:#fff;border:0;border-radius:6px;padding:15px 20px;font-size:1rem;font-weight:500;cursor:pointer;font-family:inherit}
+.pre-buy:hover{background:#b24420}
+.pre-done{text-align:center}
+.pre-done-top{background:var(--marlowby-navy,#263B59);padding:32px 28px 24px;color:var(--marlowby-cream,#FAF6F0)}
+.pre-done-check{width:66px;height:66px;border-radius:50%;background:var(--marlowby-gold,#D9A036);color:var(--marlowby-brown,#3B281E);font-size:2.3rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.pre-done h3{font-family:var(--heading-font,"Playfair Display",serif);font-weight:600;font-size:2rem;margin:14px 0 4px;color:var(--marlowby-cream,#FAF6F0)}
+.pre-done-body{padding:26px 34px 32px}
+.pre-demo{background:#f5efe8;border:1px solid #e4d8ca;border-radius:6px;padding:18px 22px;text-align:left;line-height:1.55}
+.pre-demo b.h{display:block;font-size:.8rem;letter-spacing:.08em;color:#c85028;margin-bottom:8px}
+.pre-demo div{display:flex;gap:10px;margin:7px 0}
+.pre-demo svg{flex:none;margin-top:4px}
+.pre-btns{display:flex;gap:12px;margin-top:20px}
+.pre-btns button{flex:1;border-radius:6px;padding:13px;font-size:1rem;font-weight:500;cursor:pointer;font-family:inherit}
+.pre-btn-main{background:#c85028;color:#fff;border:2px solid #c85028}
+.pre-btn-alt{background:transparent;color:#c85028;border:2px solid #c85028}
+@media(max-width:900px){.pre-grid{grid-template-columns:1fr;padding:18px}.pre-card{padding:24px 20px}.pre-head{padding:16px 18px}.pre-title{font-size:1.7rem}.pre-three{grid-template-columns:1fr 1fr}.pre-diets{grid-template-columns:1fr 1fr}}
+</style>
+
+<div class="pre-overlay" id="pre-overlay" aria-hidden="true">
+  <div class="pre-panel" role="dialog" aria-modal="true" aria-labelledby="pre-title" id="pre-panel"></div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var TAX = 0.07, ADDON_FEE = 8;
+  var FLAVORS = ["Balanced Mix", "Sweet & Treats", "Savory & Spicy", "Coffee & Tea"];
+  var ADDONS = ["Local Coffee or Tea", "Sweet Treat or Bakery Special", "Regional Sauce, Spice, or Spread", "Handcrafted Home or Paper Goods"];
+  var DIETS = ["Vegetarian", "Vegan", "Gluten-Free", "Dairy-Free", "Nut-Free", "Caffeine-Free"];
+  var STATES = "AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY".split(" ");
+  var CHK = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"></polyline></svg>';
+  var overlay, panel, lastFocus, plan, st;
+
+  function money(n) { return "$" + n.toFixed(2); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function $(id) { return document.getElementById(id); }
+
+  function readPlan(card) {
+    var name = (card.querySelector("h3") || {}).textContent || "Explorer";
+    var price = parseFloat(((card.querySelector("h4") || {}).textContent || "").replace(/[^0-9.]/g, "")) || 35;
+    var ship = 0, lis = card.querySelectorAll("li");
+    for (var i = 0; i < lis.length; i++) {
+      var m = lis[i].textContent.match(/Shipping:\s*\$(\d+(?:\.\d+)?)/i);
+      if (m) ship = parseFloat(m[1]);
+    }
+    return { name: name.trim(), price: price, ship: ship };
+  }
+
+  function pageDefaults() {
+    var d = { flavor: "Balanced Mix", addon: "", diets: [], gift: "" };
+    var f = document.querySelector("#flavor-options .flavor-pill.active");
+    if (f) d.flavor = f.getAttribute("data-value") || d.flavor;
+    var a = $("addon-select");
+    if (a && ADDONS.indexOf(a.value) > -1) d.addon = a.value;
+    document.querySelectorAll("#diet-options .diet-pill.active").forEach(function (b) { d.diets.push(b.getAttribute("data-value")); });
+    var g = $("gift-note");
+    if (g) d.gift = g.value || "";
+    return d;
+  }
+
+  function addonRule() {
+    if (plan.name === "Wanderer") return "locked";
+    if (plan.name === "Navigator") return "free";
+    return "fee";
+  }
+
+  function totals() {
+    var fee = (addonRule() === "fee" && st.addon) ? ADDON_FEE : 0;
+    var tax = Math.round(plan.price * TAX * 100) / 100;
+    return { fee: fee, tax: tax, total: Math.round((plan.price + fee + plan.ship + tax) * 100) / 100 };
+  }
+
+  function formHTML() {
+    var rule = addonRule();
+    var flav = FLAVORS.map(function (f) { return '<button type="button" class="pre-pill pre-flavor' + (st.flavor === f ? " active" : "") + '" data-v="' + esc(f) + '">' + esc(f) + "</button>"; }).join("");
+    var diet = DIETS.map(function (x) { return '<button type="button" class="pre-pill pre-diet' + (st.diets.indexOf(x) > -1 ? " active" : "") + '" data-v="' + x + '" aria-pressed="' + (st.diets.indexOf(x) > -1) + '">' + CHK + x + "</button>"; }).join("");
+    var label = rule === "locked" ? "Not available on Wanderer (Explorer +$8, Navigator free)" : "";
+    var opts = '<option value="">' + (rule === "locked" ? esc(label) : "No Add-On") + "</option>" + ADDONS.map(function (a) { return '<option value="' + esc(a) + '"' + (st.addon === a ? " selected" : "") + ">" + esc(a) + (rule === "free" ? " — Free w/ Navigator" : rule === "fee" ? " — +$8" : "") + "</option>"; }).join("");
+    var states = '<option value="">State</option>' + STATES.map(function (s) { return '<option value="' + s + '"' + (st.f.state === s ? " selected" : "") + ">" + s + "</option>"; }).join("");
+    function field(id, lbl, type, ph, extra) {
+      return '<div class="pre-f"><label for="pre-' + id + '">' + lbl + '</label><input class="pre-input" id="pre-' + id + '" type="' + type + '" placeholder="' + (ph || "") + '" value="' + esc(st.f[id] || "") + '" ' + (extra || "") + '><div class="pre-err" id="pre-err-' + id + '"></div></div>';
+    }
+    return '' +
+    '<div class="pre-head"><div><div class="pre-eyebrow">Preorder · ' + esc(plan.name) + " box · $" + plan.price + ' / box</div><h2 class="pre-title" id="pre-title">Personalize Your Box</h2></div><button type="button" class="pre-close" id="pre-close" aria-label="Close">&times;</button></div>' +
+    '<div class="pre-grid"><div class="pre-card">' +
+      '<div class="pre-step"><span class="pre-label">1. Choose Your Flavor Focus</span><div class="pre-flavors">' + flav + "</div></div>" +
+      '<div class="pre-step"><div class="pre-row"><label class="pre-label" for="pre-addon" style="margin:0">2. Bonus Local Add-On</label><span class="pre-perk">Navigator Plan Perk</span></div><p class="pre-hint">Included free with the <strong>Navigator Plan</strong> (or +$8 on Explorer).</p><select class="pre-select" id="pre-addon"' + (rule === "locked" ? " disabled" : "") + ">" + opts + "</select></div>" +
+      '<div class="pre-step"><span class="pre-label">3. Dietary &amp; Lifestyle Preferences</span><div class="pre-diets">' + diet + "</div></div>" +
+      '<div class="pre-step"><label class="pre-label" for="pre-gift">4. Optional Gift Card Message</label><input class="pre-input" id="pre-gift" type="text" maxlength="120" placeholder="e.g., Happy Birthday! Enjoy exploring a new city." value="' + esc(st.gift) + '"></div>' +
+      '<div class="pre-fields"><span class="pre-label">5. Your Details</span>' +
+        '<div class="pre-two">' + field("first", "First name", "text", "", 'autocomplete="given-name"') + field("last", "Last name", "text", "", 'autocomplete="family-name"') + "</div>" +
+        field("email", "Email", "email", "you@example.com", 'autocomplete="email"') +
+        field("street", "Street address", "text", "", 'autocomplete="street-address"') +
+        '<div class="pre-three">' + field("city", "City", "text", "", 'autocomplete="address-level2"') +
+          '<div class="pre-f"><label for="pre-state">State</label><select class="pre-select" id="pre-state">' + states + '</select><div class="pre-err" id="pre-err-state"></div></div>' +
+          field("zip", "ZIP code", "text", "60601", 'inputmode="numeric" maxlength="5" autocomplete="postal-code"') + "</div>" +
+      "</div></div>" +
+    '<div class="pre-card pre-sum"><div><span class="pre-badge">Your Custom Profile</span><h3 class="pre-sumtitle">Next Month’s Mystery City Box</h3><p class="pre-sub" id="pre-sub"></p><ul class="pre-list" id="pre-list"></ul><div class="pre-price" id="pre-price"></div><p class="pre-note"><strong>Demo only.</strong> Tax is an example. No payment is collected and no box will ship.</p></div>' +
+    '<button type="button" class="pre-buy" id="pre-buy"></button></div></div>';
+  }
+
+  function updateSummary() {
+    var t = totals();
+    var items = { Wanderer: "3 local items", Explorer: "5 local items", Navigator: "6 full-size local items" }[plan.name] || "Local items";
+    $("pre-sub").textContent = items + " from a surprise U.S. city + fold-out neighborhood map";
+    var addon = addonRule() === "locked" ? "None (Wanderer)" : (st.addon || "None");
+    $("pre-list").innerHTML =
+      '<li><span class="k">Flavor Focus</span><span class="v">' + esc(st.flavor) + "</span></li>" +
+      '<li><span class="k">Bonus Add-On</span><span class="v">' + esc(addon) + "</span></li>" +
+      '<li><span class="k">Plan</span><span class="v acc">' + esc(plan.name) + "</span></li>" +
+      '<li><span class="k">Dietary Notes</span><span class="v">' + (st.diets.length ? esc(st.diets.join(", ")) : "None") + "</span></li>" +
+      '<li><span class="k">Gift Message</span><span class="v">' + (st.gift ? esc(st.gift) : "No gift note") + "</span></li>";
+    $("pre-price").innerHTML =
+      "<div><span>" + esc(plan.name) + " box</span><span>" + money(plan.price) + "</span></div>" +
+      (t.fee ? "<div><span>Bonus add-on</span><span>" + money(t.fee) + "</span></div>" : "") +
+      "<div><span>Shipping</span><span>" + (plan.ship ? money(plan.ship) : "Free") + "</span></div>" +
+      "<div><span>Estimated tax (7%)</span><span>" + money(t.tax) + '</span></div><div class="tot"><span>Estimated total</span><span>' + money(t.total) + "</span></div>";
+    $("pre-buy").textContent = "Buy " + plan.name + " Box · " + money(t.total) + " →";
+  }
+
+  function syncFields() {
+    ["first", "last", "email", "street", "city", "zip"].forEach(function (k) { var el = $("pre-" + k); if (el) st.f[k] = el.value; });
+    var s = $("pre-state"); if (s) st.f.state = s.value;
+    var g = $("pre-gift"); if (g) st.gift = g.value;
+  }
+
+  function validate() {
+    syncFields();
+    var f = st.f, bad = null;
+    var rules = {
+      first: function (v) { return v.trim() ? "" : "Please enter your first name."; },
+      last: function (v) { return v.trim() ? "" : "Please enter your last name."; },
+      email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? "" : "Please enter a valid email, like you@example.com."; },
+      street: function (v) { return v.trim().length >= 4 ? "" : "Please enter your street address."; },
+      city: function (v) { return v.trim() ? "" : "Please enter your city."; },
+      state: function (v) { return v ? "" : "Pick a state."; },
+      zip: function (v) { return /^\d{5}$/.test(v.trim()) ? "" : "Use a 5-digit ZIP code."; }
+    };
+    Object.keys(rules).forEach(function (k) {
+      var msg = rules[k](f[k] || ""), err = $("pre-err-" + k), el = $("pre-" + k);
+      if (err) err.textContent = msg;
+      if (el) { el.classList.toggle("bad", !!msg); el.setAttribute("aria-invalid", msg ? "true" : "false"); }
+      if (msg && !bad) bad = el;
+    });
+    if (bad) { bad.focus(); return false; }
+    return true;
+  }
+
+  function doneHTML() {
+    var t = totals(), f = st.f;
+    var li = [
+      "<strong>No payment was collected.</strong> You were not charged.",
+      "<strong>No box will ship.</strong> Nothing is being packed or mailed.",
+      "Marlowby is a fictional company made for a Business Professionals of America competition.",
+      "Nothing you entered was saved or sent anywhere."
+    ].map(function (x) { return "<div>" + CHK.replace("<svg", '<svg width="16" height="16" style="color:#059652"') + "<span>" + x + "</span></div>"; }).join("");
+    panel.style.maxWidth = "640px";
+    panel.innerHTML = '<div class="pre-head"><div><div class="pre-eyebrow">Preorder confirmed</div></div><button type="button" class="pre-close" id="pre-close" aria-label="Close">&times;</button></div>' +
+      '<div class="pre-done"><div class="pre-done-top"><span class="pre-done-check" aria-hidden="true">✓</span><h3 id="pre-title">You bought the ' + esc(plan.name) + ' box!</h3><p id="pre-thanks" style="margin:0;font-size:1.05rem;opacity:.92"></p></div>' +
+      '<div class="pre-done-body"><div class="pre-demo"><b class="h">PLEASE READ: THIS IS A DEMO</b>' + li + '</div><div class="pre-btns"><button type="button" class="pre-btn-main" id="pre-home">Back to Marlowby</button><button type="button" class="pre-btn-alt" id="pre-again">Start over</button></div></div></div>';
+    $("pre-thanks").textContent = "Thanks, " + f.first.trim() + ". Your preorder total was " + money(t.total) + ".";
+    $("pre-home").focus();
+  }
+
+  function render() {
+    panel.style.maxWidth = "";
+    panel.innerHTML = formHTML();
+    updateSummary();
+    $("pre-close").focus();
+  }
+
+  function open(card, trigger) {
+    plan = readPlan(card);
+    var d = pageDefaults();
+    st = { flavor: d.flavor, addon: addonRule() === "locked" ? "" : d.addon, diets: d.diets.slice(), gift: d.gift, f: {} };
+    lastFocus = trigger;
+    render();
+    overlay.classList.add("open");
+    overlay.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    overlay.scrollTop = 0;
+  }
+  function close() {
+    overlay.classList.remove("open");
+    overlay.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  function init() {
+    overlay = $("pre-overlay"); panel = $("pre-panel");
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("#pricing .cta-btn");
+      if (a) { e.preventDefault(); open(a.closest(".pricing-item"), a); return; }
+      if (e.target === overlay || (e.target.closest && e.target.closest("#pre-close"))) { close(); return; }
+      var fl = e.target.closest && e.target.closest(".pre-flavor");
+      if (fl) { syncFields(); st.flavor = fl.getAttribute("data-v"); panel.querySelectorAll(".pre-flavor").forEach(function (b) { b.classList.toggle("active", b === fl); }); updateSummary(); return; }
+      var dt = e.target.closest && e.target.closest(".pre-diet");
+      if (dt) {
+        var v = dt.getAttribute("data-v"), i = st.diets.indexOf(v);
+        if (i > -1) st.diets.splice(i, 1); else st.diets.push(v);
+        dt.classList.toggle("active", i === -1); dt.setAttribute("aria-pressed", i === -1);
+        updateSummary(); return;
+      }
+      if (e.target.closest && e.target.closest("#pre-buy")) { if (validate()) { updateSummary(); doneHTML(); } return; }
+      if (e.target.closest && e.target.closest("#pre-home")) { close(); return; }
+      if (e.target.closest && e.target.closest("#pre-again")) { render(); return; }
+    });
+    document.addEventListener("input", function (e) {
+      if (e.target.id === "pre-gift") { st.gift = e.target.value; updateSummary(); }
+      if (e.target.classList && e.target.classList.contains("pre-input")) { e.target.classList.remove("bad"); var er = $("pre-err-" + e.target.id.slice(4)); if (er) er.textContent = ""; }
+      if (e.target.id === "pre-zip") { e.target.value = e.target.value.replace(/\D/g, "").slice(0, 5); }
+    });
+    document.addEventListener("change", function (e) {
+      if (e.target.id === "pre-addon") { st.addon = e.target.value; updateSummary(); }
+      if (e.target.id === "pre-state") { var se = $("pre-err-state"); if (se) se.textContent = ""; }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (!overlay.classList.contains("open")) return;
+      if (e.key === "Escape") { close(); return; }
+      if (e.key === "Tab") {
+        var f = panel.querySelectorAll("button, input, select, [href]");
+        f = Array.prototype.filter.call(f, function (x) { return !x.disabled && x.offsetParent !== null; });
+        if (!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+</script>
+<!-- ===== end preorder pop-up ===== -->
 
 </body>
 </html>
