@@ -4016,5 +4016,18 @@ section,
     gap: 10px;
   }
 }
+/* Instagram: desktop vs. mobile navigation */
+.mobile-instagram-link {
+  display: none;
+}
 
+@media (max-width: 1199px) {
+  .header-account .social-links {
+    display: none;
+  }
+
+  .mobile-instagram-link {
+    display: block;
+  }
+}
 
