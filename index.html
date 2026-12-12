@@ -663,7 +663,8 @@ document.getElementById("city-modal")?.addEventListener("click", event => {
   if (event.target.id === "city-modal") closeCityModal();
 });
 </script>
-    <!-- Travel guide + city voting (paste right after the city script's closing </script>) -->
+
+<!-- Travel guide + city voting (paste right after the city script's closing </script>) -->
 <script>
 (function () {
   /* ---------- 1. Travel guides for every city ---------- */
@@ -678,11 +679,15 @@ document.getElementById("city-modal")?.addEventListener("click", event => {
     ]};
   }
   function gem(id, name, alt, text, hours) { return { name, image: P(id, 3), alt, text, hours }; }
+  // Box items: photos are assets/img/about/<city-id>-box-1..4.jpg
+  function items(id, list) {
+    return list.map((x, i) => ({ name: x[0], description: x[1], image: "assets/img/about/" + id + "-box-" + (i + 1) + ".jpg" }));
+  }
   function setGuide(id, o) {
     let c = citiesData.find(x => x.id === id);
     if (!c) { c = { id, name: o.name, state: o.state, tagline: o.tagline, image: "" }; citiesData.push(c); }
     if (o.description) c.description = o.description;
-    if (o.keepProducts !== true) c.products = c.products && o.keepGrid ? c.products : [];
+    c.products = o.products || (o.keepGrid && c.products) || [];
     c.guide = { box: o.box, picks: o.picks, gem: o.gem };
     if (o.card) { c.fallback = c.image; c.image = "assets/img/about/" + o.card + "-card.jpg"; }
   }
@@ -694,11 +699,11 @@ document.getElementById("city-modal")?.addEventListener("click", event => {
       pick("chicago", 1, "PICK #1", "The Bean (Cloud Gate)", "Cloud Gate, known as The Bean, reflecting the Chicago skyline",
         "110 tons of seamless, mirror-like stainless steel, designed by Anish Kapoor and finished in 2006 to warp and reflect the city, the sky, and the crowds. Nicknamed \"The Bean\" for its shape.",
         "5/5", "Wheelchair friendly, with paved paths, ramps, and accessible bathrooms and transit.", "Free (extras cost money).", "Least busy early in the morning, 6:00–8:00 AM."),
-      pick("chicago", 2, "PICK #2", "Willis Tower", "The Willis Tower rising above downtown Chicago",
+      pick("chicago", 2, "PICK #2", "Willis Tower", "The Willis Tower lit up above the Chicago skyline at night",
         "A 110-story, 1,451-foot skyscraper in downtown Chicago. Home to one of the highest observation decks in the country, with a glass-floor balcony overlooking the city.",
         "5/5", "Wheelchair accessible and sensory friendly, with ramps and elevators.", "About $24–32.", "Least busy at 9:00 AM from December to February.")
     ],
-    gem: gem("chicago", "Garrett Popcorn Shops", "A bag of Garrett Mix popcorn",
+    gem: gem("chicago", "Garrett Popcorn Shops", "A close-up of fresh popcorn",
       "A Chicago-founded gourmet popcorn shop, famous for its Garrett Mix and its seasonal, limited-edition batches.", "Open 10 AM to 8 PM (9 PM on Fridays and Saturdays)")
   });
 
@@ -709,7 +714,7 @@ document.getElementById("city-modal")?.addEventListener("click", event => {
       pick("austin", 1, "PICK #1", "Texas State Capitol", "The red granite Texas State Capitol building",
         "A 311-foot building made of sunset red granite, which gives it a pinkish-red glow. It is the seat of Texas government.",
         "5/5", "Wheelchair accessible, with ramps, elevators, and ADA-compliant routes.", "Free.", "Least busy at 7:00 AM."),
-      pick("austin", 2, "PICK #2", "Lady Bird Lake", "Lady Bird Lake with the Austin skyline behind it",
+      pick("austin", 2, "PICK #2", "Lady Bird Lake", "A bird flying over the lake at sunset",
         "A river-like reservoir on the Colorado River. It was built as a cooling pond for a power plant and for flood control, and it's now a favorite spot for hiking and biking trails, paddleboarding, and kayaking.",
         "4/5", "Mostly ADA accessible.", "Free.", "Least busy on weekday mornings before 7 AM.")
     ],
@@ -728,7 +733,7 @@ document.getElementById("city-modal")?.addEventListener("click", event => {
         "Located in Washington Park, a beautiful rose garden with over 10,000 rose bushes and about 650 varieties.",
         "4/5", "ADA-accessible routes and accessible parking.", "Free, plus parking fees.", "Least busy on weekday mornings before 9:30 AM, November to April.")
     ],
-    gem: gem("portland", "Portland Saturday Market", "Craft booths at the Portland Saturday Market",
+    gem: gem("portland", "Portland Saturday Market", "Open-air market stalls under string lights",
       "A seasonal open-air market selling everything from food to arts and crafts, with live music. Everything is handmade by Pacific Northwest creators.", "Open Saturdays, 10 AM to 5 PM")
   });
 
@@ -743,22 +748,23 @@ document.getElementById("city-modal")?.addEventListener("click", event => {
         "A unique French Quarter museum that showcases early medicine and pharmacies, historical artifacts, and much more.",
         "3/5", "Partially wheelchair accessible. There is no elevator to the second floor.", "About $0–20.", "Least busy on Wednesday and Thursday mornings around 11:00 AM.")
     ],
-    gem: gem("new-orleans", "Baldwin & Co.", "The inside of Baldwin & Co. coffee shop and bookstore",
+    gem: gem("new-orleans", "Baldwin & Co.", "A French Quarter storefront with a flower-filled balcony",
       "A small Black-owned specialty coffee shop and curated bookstore.", "Open 7 AM to 6 PM")
   });
 
   setGuide("st-charles", { card: "st-charles",
     description: "St. Charles anchors America's frontier heritage along Missouri's historic brick-lined Main Street and the banks of the Missouri River. Known for its vibrant Saturday open-air markets, 19th-century architecture, and local maker traditions, the city celebrates handcrafted goods, bakery sweets, and regional foods.",
+    products: items("st-charles", [["Grandpa Spencer's Mustard from St. Charles", "A tangy local mustard made in St. Charles."], ["Classic English teas from the iconic English Shop", "Loose-leaf teas from the English Shop on Main Street."], ["Locally roasted coffee beans from historic Main Street", "Fresh beans roasted locally on historic Main Street."], ["Historic Main Street brick-paved district art print", "A print of St. Charles' brick-paved Main Street district."]]),
     box: ["Grandpa Spencer's Mustard from St. Charles", "Classic English teas from the iconic English Shop", "Locally roasted coffee beans from historic Main Street", "Historic Main Street brick-paved district art print"],
     picks: [
       pick("st-charles", 1, "PICK #1", "Foundry Art Centre", "The Foundry Art Centre building in St. Charles",
         "A nonprofit art center in a renovated 1920s train car factory, with art exhibitions, artist studios, classes, and performances.",
         "5/5", "Wheelchair-accessible entrance, ADA compliant, with an accessible parking lot and bathrooms.", "Free.", "Least busy on Wednesday and Thursday mornings around 10 AM."),
-      pick("st-charles", 2, "PICK #2", "Lewis & Clark Boat House and Nature Center", "Replica Lewis and Clark boats at the Boat House",
+      pick("st-charles", 2, "PICK #2", "Lewis & Clark Boat House and Nature Center", "A historic wooden ship with tall masts",
         "A history museum along the Missouri River with full-scale replica boats and exhibits from the Lewis & Clark Expedition.",
         "5/5", "Wheelchair accessible and ADA compliant, with elevators.", "About $3–7.", "Least busy on weekday mornings around 10 AM.")
     ],
-    gem: gem("st-charles", "Grandma's Cookies", "A display of fresh cookies",
+    gem: gem("st-charles", "Grandma's Cookies", "A bakery case with fresh cookies and cinnamon rolls",
       "A small old-town bakery with seasonal and everyday cookies, named the #1 cookie shop in USA Today's 10Best Readers' Choice awards.", "Open 10 AM to 6 PM Sunday to Tuesday and Thursday; 10 AM to 9 PM Wednesday, Friday, and Saturday")
   });
 
@@ -766,16 +772,17 @@ document.getElementById("city-modal")?.addEventListener("click", event => {
     name: "New York", state: "New York",
     tagline: "The heartbeat of America. Global icons, deep history, and a pizza slice on every corner.",
     description: "The city that never sleeps is also the most populous in the U.S. That brings global economic influence, unmatched cultural diversity, and centuries of history. It's known for the Statue of Liberty, the Empire State Building, New York-style pizza, and so much more.",
+    products: items("new-york", [["Vintage New York hoodie", "A soft, vintage-style NYC hoodie."], ["Handmade chocolates from Li-Lac Chocolates", "Handmade chocolates from a classic New York chocolate maker."], ["Spices from food markets in the Bronx", "A mix of spices from Bronx food markets."], ["Manhattan skyline art print", "A print of the Manhattan skyline at dusk."]]),
     box: ["Vintage New York hoodie", "Handmade chocolates from Li-Lac Chocolates", "Spices from food markets in the Bronx", "Manhattan skyline art print"],
     picks: [
       pick("nyc", 1, "PICK #1", "The Statue of Liberty", "The Statue of Liberty against a blue sky",
         "305 feet tall and built with 254,000 kg of copper. A gift from France to the U.S. that celebrates freedom, democracy, and friendship.",
         "4/5", "Mostly wheelchair-friendly, and service animals are welcome. The pedestal balcony and the crown are not wheelchair accessible.", "About $0–26 per person for the ferry.", "Least busy on Wednesdays, 8:30–9:00 AM or 3:00–5:00 PM."),
-      pick("nyc", 2, "PICK #2", "The Metropolitan Museum of Art", "A sunlit sculpture hall inside the Metropolitan Museum of Art",
+      pick("nyc", 2, "PICK #2", "The Metropolitan Museum of Art", "A sculpture hall under a glass roof at the Metropolitan Museum of Art",
         "New York's most iconic museum and one of the largest in the world. Home to priceless collections of art, architecture, and ancient artifacts.",
         "5/5", "Wheelchair-friendly, with sign-language interpreters, discounted tickets, and much more.", "About $0–30 for tickets.", "Least busy on weekday mornings, 10:00–11:30 AM, or late weekday afternoons, 3:00–5:00 PM.")
     ],
-    gem: gem("nyc", "Sweetie's Candy", "Shelves of colorful Swedish candy",
+    gem: gem("nyc", "Sweetie's Candy", "Colorful gummy candy on display",
       "A vibrant candy store run by a mother-and-daughter duo, with 160+ types of Swedish candy and unique photo booths.", "Open daily, 11 AM to 11 PM")
   });
 
@@ -783,16 +790,17 @@ document.getElementById("city-modal")?.addEventListener("click", event => {
     name: "Santa Fe", state: "New Mexico",
     tagline: "The oldest state capital in the country, where Native and Spanish cultures meet.",
     description: "The capital of New Mexico and the oldest state capital in the country. Founded in 1610, Santa Fe blends Native American and Spanish culture, historic landmarks, and a mountain setting.",
+    products: items("santa-fe", [["Woven folk-art textiles", "Woven patterns inspired by Southwestern folk art."], ["Glass and ceramic ornaments", "Hand-painted keepsakes in bright Southwestern colors."], ["Local chile food", "A taste of New Mexico's famous red and green chile."], ["Blue corn pancake and waffle mix", "A blue corn mix for a New Mexico-style breakfast."]]),
     box: ["Woven folk-art textiles", "Glass and ceramic ornaments", "Local chile food", "Blue corn pancake and waffle mix"],
     picks: [
-      pick("santa-fe", 1, "PICK #1", "Santa Fe Plaza", "Adobe buildings around Santa Fe Plaza",
+      pick("santa-fe", 1, "PICK #1", "Santa Fe Plaza", "A historic building on the corner of Santa Fe Plaza",
         "A public square in the heart of downtown Santa Fe, and a cultural, commercial, and social hub since the early 1600s.",
         "3/5", "Mostly wheelchair-friendly, with paved paths and benches, but older buildings have limited access.", "Free, plus parking and shopping.", "Least busy on Sunday to Thursday nights."),
       pick("santa-fe", 2, "PICK #2", "Ski Santa Fe", "Snowy slopes at Ski Santa Fe",
         "A ski resort in the Sangre de Cristo Mountains with 90 trails, 6 lifts, and a summit at 12,075 feet.",
         "5/5", "Accessible bathrooms, wheelchair lift loading assistance, adaptive programs, and more.", "About $22–132 per person.", "Least busy on Wednesday afternoons.")
     ],
-    gem: gem("santa-fe", "Kakawa Chocolate House", "Chocolate elixirs and truffles at Kakawa",
+    gem: gem("santa-fe", "Kakawa Chocolate House", "A box of colorful handmade chocolates",
       "An artisanal chocolate house famous for its chocolate elixirs, truffles, caramels, and ice cream.", "Open 11 AM to 6 PM Monday to Saturday; 12 PM to 5:45 PM on Sundays")
   });
 
@@ -800,6 +808,7 @@ document.getElementById("city-modal")?.addEventListener("click", event => {
     name: "Charleston", state: "South Carolina",
     tagline: "Pastel streets, Lowcountry food, and a coastline full of history.",
     description: "South Carolina's most populous city, founded in 1670. Charleston is famous for its history, Lowcountry food, coast, and pastel architecture.",
+    products: items("charleston", [["Handcrafted sweetgrass baskets", "A woven basket in the Lowcountry sweetgrass tradition."], ["Local benne wafers", "Thin, crisp sesame wafers, a Charleston classic."], ["Oyster shell dishes", "Small dishes inspired by Lowcountry oyster shells."], ["Palmetto roses and ornaments", "Palmetto roses and ornaments, a Charleston keepsake."]]),
     box: ["Handcrafted sweetgrass baskets", "Local benne wafers", "Oyster shell dishes", "Palmetto roses and ornaments"],
     picks: [
       pick("charleston", 1, "PICK #1", "Rainbow Row", "Pastel houses along Rainbow Row",
@@ -809,7 +818,7 @@ document.getElementById("city-modal")?.addEventListener("click", event => {
         "A multi-layered, pineapple-shaped fountain in Waterfront Park and an iconic symbol of Charleston, perfect for photos.",
         "5/5", "Wheelchair-friendly, with paved paths and accessible parking and bathrooms.", "Free.", "Least busy on Monday nights.")
     ],
-    gem: gem("charleston", "Holey City Bagels", "Hand-rolled bagels",
+    gem: gem("charleston", "Holey City Bagels", "A table of fresh bagels",
       "A popular bagel shop with hand-rolled bagels, boiled in malt syrup.", "Open 7 AM to 1 PM Wednesday to Monday; closed Tuesdays")
   });
 
@@ -817,16 +826,17 @@ document.getElementById("city-modal")?.addEventListener("click", event => {
     name: "Denver", state: "Colorado",
     tagline: "The Mile High City, with the Rocky Mountains on the horizon.",
     description: "Nicknamed the Mile High City, Denver is the capital and most populous city in Colorado, with about 715,000 residents and roughly 3 million in the greater metro area. It's known for the nearby Rocky Mountains, its culture, and its food.",
-    box: ["Etched map rocks glassware", "Colorado elk jerky", "Specialty keepsake coins", "Cotton wildflower bandanas"],
+    products: items("denver", [["Etched map rocks glassware", "Rocks glasses etched with a map design."], ["Colorado Elk Nuts", "A salty roasted-nut snack from Colorado."], ["Specialty keepsake coins", "Collectible coins to remember your trip."], ["Cotton wildflower bandanas", "Soft cotton bandanas in wildflower prints."]]),
+    box: ["Etched map rocks glassware", "Colorado Elk Nuts", "Specialty keepsake coins", "Cotton wildflower bandanas"],
     picks: [
-      pick("denver", 1, "PICK #1", "Denver Art Museum", "The angular exterior of the Denver Art Museum",
+      pick("denver", 1, "PICK #1", "Denver Art Museum", "Paintings in a gallery at the Denver Art Museum",
         "Known for its unique architecture, with more than 70,000 works spanning Western, Indigenous, and contemporary art.",
         "5/5", "Step-free access, mobility aids, sensory accommodations, and assistive tools.", "About $0–30 per person.", "Least busy on weekday mornings around 10 AM."),
       pick("denver", 2, "PICK #2", "Red Rocks Park and Amphitheatre", "Red sandstone rocks around Red Rocks Amphitheatre",
         "An open-air amphitheater and hiking area surrounded by giant red sandstone formations, just west of the city.",
         "5/5", "Wheelchair and limited-mobility access, low-vision, blind, and deaf seating, accessible parking and bathrooms, and service animals allowed.", "Free (events cost extra).", "Least busy on weekday mornings, Monday through Wednesday.")
     ],
-    gem: gem("denver", "Little Man Ice Cream", "The giant milk-can building of Little Man Ice Cream",
+    gem: gem("denver", "Little Man Ice Cream", "Scoops of ice cream flavors in the freezer case",
       "A beloved Colorado ice cream company known for small-batch, handcrafted flavors and its unique giant metal cream-can storefront.", "Open 12 PM to 11 PM")
   });
 
@@ -879,8 +889,8 @@ document.getElementById("city-modal")?.addEventListener("click", event => {
   }
 
   /* ---------- 2. Voting (demo: saved in this browser only) ---------- */
-  const VOTE_KEY = "marlowbyVotes";
-  const SEED = { "new-york": 21, "new-orleans": 13, "austin": 9, "santa-fe": 8, "charleston": 7, "portland": 6, "denver": 5, "st-charles": 4 };
+  const VOTE_KEY = "marlowbyVotesV2";
+  const SEED = { "new-york": 3, "new-orleans": 2, "austin": 2, "santa-fe": 1, "charleston": 1, "portland": 1, "denver": 0, "st-charles": 0 };
   let votes = (function () {
     try {
       const d = JSON.parse(localStorage.getItem(VOTE_KEY));
@@ -950,7 +960,7 @@ document.getElementById("city-modal")?.addEventListener("click", event => {
       <div class="standings-head">
         <span class="vote-eyebrow">THE VOTE</span>
         <h3>Next City Standings</h3>
-        <p>${total} votes so far (demo). The top city ships next.</p>
+        <p>${total} ${total === 1 ? "vote" : "votes"} so far (demo). The top city ships next.</p>
       </div>
       <ol class="standings-list">
         ${list.map((c, i) => {
@@ -959,7 +969,7 @@ document.getElementById("city-modal")?.addEventListener("click", event => {
             <span class="standings-rank">${i + 1}</span>
             <span class="standings-name">${c.name}<small>${c.state}</small>${i === 0 ? '<em class="standings-badge">Leading</em>' : ""}${votes.mine === c.id ? '<em class="standings-badge mine">Your vote</em>' : ""}</span>
             <span class="standings-track"><span class="standings-fill" style="width:${pct}%"></span></span>
-            <span class="standings-pct">${pct}%<small>${c.n} votes</small></span>
+            <span class="standings-pct">${pct}%<small>${c.n} ${c.n === 1 ? "vote" : "votes"}</small></span>
           </li>`;
         }).join("")}
       </ol>`;
