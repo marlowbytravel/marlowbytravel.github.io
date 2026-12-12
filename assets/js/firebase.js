@@ -291,16 +291,82 @@ async function loadSavedBox(user) {
 }
 
 // ----------------------------------
-// AUTHENTICATION STATE
+// AUTHENTICATION STATE & HEADER
 // ----------------------------------
 
+const accountMenu = document.getElementById("account-menu");
+const accountName = document.getElementById("account-name");
+const signOutButton = document.getElementById("sign-out-btn");
+
 onAuthStateChanged(auth, (user) => {
+
   if (user) {
     console.log("Logged in:", user.email);
+
+    // Get the user's first name
+    let firstName = user.displayName
+      ? user.displayName.trim().split(" ")[0]
+      : user.email.split("@")[0];
+
+    // Display the name in the header
+    if (accountName) {
+      accountName.textContent = `Hi, ${firstName}`;
+    }
+
+    // Hide Sign In and show the account menu
+    if (openLogin) {
+      openLogin.hidden = true;
+    }
+
+    if (accountMenu) {
+      accountMenu.hidden = false;
+    }
+
+    // Load the user's saved box
     loadSavedBox(user);
+
   } else {
     console.log("No user is currently signed in.");
+
+    // Show Sign In again
+    if (openLogin) {
+      openLogin.hidden = false;
+    }
+
+    // Hide the account menu
+    if (accountMenu) {
+      accountMenu.hidden = true;
+    }
+
+    if (accountName) {
+      accountName.textContent = "";
+    }
   }
 });
 
+// ----------------------------------
+// SIGN OUT
+// ----------------------------------
+
+if (signOutButton) {
+  signOutButton.addEventListener("click", async () => {
+    try {
+      await signOut(auth);
+      console.log("Successfully signed out!");
+
+    } catch (error) {
+      console.error("Sign-out error:", error);
+    }
+  });
+}
 console.log("Marlowby Firebase initialized!");
+
+import {
+  getAuth,
+  GoogleAuthProvider,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signInWithPopup,
+  onAuthStateChanged,
+  signOut
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
