@@ -7,7 +7,8 @@ import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
   signInWithPopup,
-  onAuthStateChanged
+  onAuthStateChanged,
+  signOut
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
 import {
@@ -23,7 +24,7 @@ import {
 // ----------------------------------
 
 const firebaseConfig = {
-  apiKey:"AIzaSyAVKxSwLwAAjO5XK6ePQuzdpw-2VG-J7f8",
+  apiKey: "AIzaSyAVKxSwLwAAjO5XK6ePQuzdpw-2VG-J7f8",
   authDomain: "marlowbytravel.firebaseapp.com",
   projectId: "marlowbytravel",
   storageBucket: "marlowbytravel.firebasestorage.app",
@@ -57,6 +58,14 @@ const emailInput = document.getElementById("login-email");
 const passwordInput = document.getElementById("login-password");
 const feedback = document.getElementById("auth-feedback");
 
+// ----------------------------------
+// ACCOUNT HEADER ELEMENTS
+// ----------------------------------
+
+const accountMenu = document.getElementById("account-menu");
+const accountName = document.getElementById("account-name");
+const signOutButton = document.getElementById("sign-out-btn");
+
 function showFeedback(message, isError = false) {
   if (!feedback) return;
 
@@ -68,15 +77,27 @@ function showFeedback(message, isError = false) {
 // OPEN AND CLOSE LOGIN POPUP
 // ----------------------------------
 
-if (openLogin && overlay) {
-  openLogin.addEventListener("click", (e) => {
-    e.preventDefault();
+function openPopup() {
+  if (overlay) {
     overlay.classList.add("active");
-  });
+  } else {
+    console.error("Login popup not found: #overlay");
+  }
 }
 
 function closePopup() {
-  if (overlay) overlay.classList.remove("active");
+  if (overlay) {
+    overlay.classList.remove("active");
+  }
+}
+
+if (openLogin) {
+  openLogin.addEventListener("click", (e) => {
+    e.preventDefault();
+    openPopup();
+  });
+} else {
+  console.error("Sign In link not found: #open-login");
 }
 
 if (closeLogin) {
@@ -215,8 +236,7 @@ if (saveBoxButton) {
 
     if (!user) {
       showSaveFeedback("Please sign in before saving your box.");
-
-      if (overlay) overlay.classList.add("active");
+      openPopup();
       return;
     }
 
@@ -267,7 +287,6 @@ async function loadSavedBox(user) {
 
     console.log("Saved Marlowby box:", preferences);
 
-    // Restore add-on
     const addon = document.getElementById("addon-select");
 
     if (addon && preferences.addon) {
@@ -275,7 +294,6 @@ async function loadSavedBox(user) {
       addon.dispatchEvent(new Event("change", { bubbles: true }));
     }
 
-    // Restore gift note
     const giftNote = document.getElementById("gift-note");
 
     if (giftNote) {
@@ -291,49 +309,43 @@ async function loadSavedBox(user) {
 }
 
 // ----------------------------------
-// AUTHENTICATION STATE & HEADER
+// UPDATE HEADER WHEN USER SIGNS IN
 // ----------------------------------
 
-const accountMenu = document.getElementById("account-menu");
-const accountName = document.getElementById("account-name");
-const signOutButton = document.getElementById("sign-out-btn");
-
 onAuthStateChanged(auth, (user) => {
-
   if (user) {
     console.log("Logged in:", user.email);
 
-    // Get the user's first name
-    let firstName = user.displayName
+    const firstName = user.displayName
       ? user.displayName.trim().split(" ")[0]
-      : user.email.split("@")[0];
+      : user.email?.split("@")[0] || "Account";
 
-    // Display the name in the header
+    // Show user's name
     if (accountName) {
       accountName.textContent = `Hi, ${firstName}`;
     }
 
-    // Hide Sign In and show the account menu
+    // Hide Sign In
     if (openLogin) {
       openLogin.hidden = true;
     }
 
+    // Show account menu
     if (accountMenu) {
       accountMenu.hidden = false;
     }
 
-    // Load the user's saved box
     loadSavedBox(user);
 
   } else {
     console.log("No user is currently signed in.");
 
-    // Show Sign In again
+    // Restore Sign In
     if (openLogin) {
       openLogin.hidden = false;
     }
 
-    // Hide the account menu
+    // Hide account menu
     if (accountMenu) {
       accountMenu.hidden = true;
     }
@@ -359,14 +371,9 @@ if (signOutButton) {
     }
   });
 }
-console.log("Marlowby Firebase initialized!");
 
-import {
-  getAuth,
-  GoogleAuthProvider,
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
-  signInWithPopup,
-  onAuthStateChanged,
-  signOut
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+// ----------------------------------
+// FINISHED
+// ----------------------------------
+
+console.log("Marlowby Firebase initialized!");
