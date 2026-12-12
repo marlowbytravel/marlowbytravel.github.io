@@ -45,11 +45,25 @@
           <h1 class="sitename">Marlowby</h1>
         </a>
 
-        <div class="d-flex align-items-center">
+        <div class="header-account">
           <div class="social-links">
-            <a href="#" class="instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="instagram" aria-label="Instagram">
+              <i class="bi bi-instagram"></i>
+            </a>
           </div>
-          <a href="#" id="open-login" class="login-nav-link">Sign In</a>
+
+          <a href="#" id="open-login" class="login-nav-link">
+            Sign In
+          </a>
+
+          <div id="account-menu" class="account-menu" hidden>
+            <span id="account-name" class="account-name"></span>
+
+            <button type="button" id="sign-out-btn" class="sign-out-btn"
+                    aria-label="Sign out" title="Sign out">
+              <i class="bi bi-box-arrow-right"></i>
+            </button>
+          </div>
         </div>
       </div>
 
