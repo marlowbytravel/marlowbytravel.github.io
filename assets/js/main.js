@@ -236,9 +236,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const tierEl = document.getElementById("summary-tier");
     if (selectedOption.dataset.premium === "true") {
-      tierEl.textContent = "Premium Explorer";
+      tierEl.textContent = "Explorer";
     } else {
-      tierEl.textContent = "Standard Explorer";
+      tierEl.textContent = "Wanderer";
     }
   });
 
