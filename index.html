@@ -663,6 +663,394 @@ document.getElementById("city-modal")?.addEventListener("click", event => {
   if (event.target.id === "city-modal") closeCityModal();
 });
 </script>
+    <!-- Travel guide + city voting (paste right after the city script's closing </script>) -->
+<script>
+(function () {
+  /* ---------- 1. Travel guides for every city ---------- */
+  // Photos live in assets/img/about/ and are named <city-id>-1.jpg (card + Pick #1), -2.jpg (Pick #2), -3.jpg (hidden gem).
+  const NYC_FILES = { 1: "nyc-statue", 2: "nyc-met", 3: "nyc-candy" };
+  const P = (id, n) => "assets/img/about/" + (id === "nyc" ? NYC_FILES[n] : id + "-" + n) + ".jpg";
+  function pick(id, n, tag, name, alt, text, rate, acc, cost, best) {
+    return { tag, name, image: P(id, n), alt, text, rows: [
+      { k: rate, t: "<b>Accessibility.</b> " + acc },
+      { k: "COST", t: cost },
+      { k: "BEST TIME", t: best }
+    ]};
+  }
+  function gem(id, name, alt, text, hours) { return { name, image: P(id, 3), alt, text, hours }; }
+  function setGuide(id, o) {
+    let c = citiesData.find(x => x.id === id);
+    if (!c) { c = { id, name: o.name, state: o.state, tagline: o.tagline, image: "" }; citiesData.push(c); }
+    if (o.description) c.description = o.description;
+    if (o.keepProducts !== true) c.products = c.products && o.keepGrid ? c.products : [];
+    c.guide = { box: o.box, picks: o.picks, gem: o.gem };
+    if (o.card) { c.fallback = c.image; c.image = "assets/img/about/" + o.card + "-card.jpg"; }
+  }
+
+  setGuide("chicago", { card: "chicago", keepGrid: true,
+    description: "Chicago is built on strong neighborhood community and weekend traditions. From century-old street markets on Maxwell Street to indie craft fairs in Wicker Park and Andersonville, the city brings together classic comfort food and local handmade goods.",
+    box: [],
+    picks: [
+      pick("chicago", 1, "PICK #1", "The Bean (Cloud Gate)", "Cloud Gate, known as The Bean, reflecting the Chicago skyline",
+        "110 tons of seamless, mirror-like stainless steel, designed by Anish Kapoor and finished in 2006 to warp and reflect the city, the sky, and the crowds. Nicknamed \"The Bean\" for its shape.",
+        "5/5", "Wheelchair friendly, with paved paths, ramps, and accessible bathrooms and transit.", "Free (extras cost money).", "Least busy early in the morning, 6:00–8:00 AM."),
+      pick("chicago", 2, "PICK #2", "Willis Tower", "The Willis Tower rising above downtown Chicago",
+        "A 110-story, 1,451-foot skyscraper in downtown Chicago. Home to one of the highest observation decks in the country, with a glass-floor balcony overlooking the city.",
+        "5/5", "Wheelchair accessible and sensory friendly, with ramps and elevators.", "About $24–32.", "Least busy at 9:00 AM from December to February.")
+    ],
+    gem: gem("chicago", "Garrett Popcorn Shops", "A bag of Garrett Mix popcorn",
+      "A Chicago-founded gourmet popcorn shop, famous for its Garrett Mix and its seasonal, limited-edition batches.", "Open 10 AM to 8 PM (9 PM on Fridays and Saturdays)")
+  });
+
+  setGuide("austin", { card: "austin", keepGrid: true,
+    description: "Austin blends live music hubs and creative neighborhood strips from South Congress out to East Austin. Known as the Live Music Capital of the World, the city's everyday culture combines outdoor patios, Texas barbecue, and breakfast tacos.",
+    box: [],
+    picks: [
+      pick("austin", 1, "PICK #1", "Texas State Capitol", "The red granite Texas State Capitol building",
+        "A 311-foot building made of sunset red granite, which gives it a pinkish-red glow. It is the seat of Texas government.",
+        "5/5", "Wheelchair accessible, with ramps, elevators, and ADA-compliant routes.", "Free.", "Least busy at 7:00 AM."),
+      pick("austin", 2, "PICK #2", "Lady Bird Lake", "Lady Bird Lake with the Austin skyline behind it",
+        "A river-like reservoir on the Colorado River. It was built as a cooling pond for a power plant and for flood control, and it's now a favorite spot for hiking and biking trails, paddleboarding, and kayaking.",
+        "4/5", "Mostly ADA accessible.", "Free.", "Least busy on weekday mornings before 7 AM.")
+    ],
+    gem: gem("austin", "Waterloo Records & Video", "Record shelves inside Waterloo Records",
+      "A small local music store founded in 1982, with free in-store performances and a massive music and vinyl catalog.", "Open 10 AM to 9 PM")
+  });
+
+  setGuide("portland", { card: "portland", keepGrid: true,
+    description: "Portland bridges creative urban districts from the Pearl District and Alberta Arts to historic neighborhood street fairs. Known for its independent maker spirit, open-air art markets, and vibrant food culture, the city celebrates local artisans and Pacific Northwest flavors.",
+    box: [],
+    picks: [
+      pick("portland", 1, "PICK #1", "Pittock Mansion", "Pittock Mansion on its hilltop above Portland",
+        "A French Renaissance-style chateau built in 1914 for publisher Henry Pittock and his wife, Georgina Burton Pittock. Known for panoramic views of the city and of Mount Hood.",
+        "3/5", "Accessible entrance and an elevator that fits standard wheelchairs. It can't fit motor scooters, power chairs, or larger wheelchairs.", "About $0–18.", "Least busy on weekday mornings, 9–10 AM."),
+      pick("portland", 2, "PICK #2", "International Rose Test Garden", "Rows of roses at the International Rose Test Garden",
+        "Located in Washington Park, a beautiful rose garden with over 10,000 rose bushes and about 650 varieties.",
+        "4/5", "ADA-accessible routes and accessible parking.", "Free, plus parking fees.", "Least busy on weekday mornings before 9:30 AM, November to April.")
+    ],
+    gem: gem("portland", "Portland Saturday Market", "Craft booths at the Portland Saturday Market",
+      "A seasonal open-air market selling everything from food to arts and crafts, with live music. Everything is handmade by Pacific Northwest creators.", "Open Saturdays, 10 AM to 5 PM")
+  });
+
+  setGuide("new-orleans", { card: "new-orleans", keepGrid: true,
+    description: "New Orleans mixes historic Creole architecture, from the French Quarter to Tremé, with live brass music on Frenchmen Street. Known for its unmatched jazz roots, ornate wrought-iron balconies, and deep culinary traditions, the city celebrates rich Creole spices and iconic southern sweets.",
+    box: [],
+    picks: [
+      pick("new-orleans", 1, "PICK #1", "Bourbon Street", "Balconies and lights along Bourbon Street",
+        "A 13-block strip in the French Quarter running from Canal Street to Esplanade Avenue, filled with late-night bars, live music, and historic architecture.",
+        "3/5", "Wheelchair-accessible entrances and mostly flat, but some narrow sidewalks and uneven pavement.", "Free, plus whatever you buy.", "Least busy on weekday mornings around 8:00 AM."),
+      pick("new-orleans", 2, "PICK #2", "New Orleans Pharmacy Museum", "Antique bottles inside the New Orleans Pharmacy Museum",
+        "A unique French Quarter museum that showcases early medicine and pharmacies, historical artifacts, and much more.",
+        "3/5", "Partially wheelchair accessible. There is no elevator to the second floor.", "About $0–20.", "Least busy on Wednesday and Thursday mornings around 11:00 AM.")
+    ],
+    gem: gem("new-orleans", "Baldwin & Co.", "The inside of Baldwin & Co. coffee shop and bookstore",
+      "A small Black-owned specialty coffee shop and curated bookstore.", "Open 7 AM to 6 PM")
+  });
+
+  setGuide("st-charles", { card: "st-charles",
+    description: "St. Charles anchors America's frontier heritage along Missouri's historic brick-lined Main Street and the banks of the Missouri River. Known for its vibrant Saturday open-air markets, 19th-century architecture, and local maker traditions, the city celebrates handcrafted goods, bakery sweets, and regional foods.",
+    box: ["Grandpa Spencer's Mustard from St. Charles", "Classic English teas from the iconic English Shop", "Locally roasted coffee beans from historic Main Street", "Historic Main Street brick-paved district art print"],
+    picks: [
+      pick("st-charles", 1, "PICK #1", "Foundry Art Centre", "The Foundry Art Centre building in St. Charles",
+        "A nonprofit art center in a renovated 1920s train car factory, with art exhibitions, artist studios, classes, and performances.",
+        "5/5", "Wheelchair-accessible entrance, ADA compliant, with an accessible parking lot and bathrooms.", "Free.", "Least busy on Wednesday and Thursday mornings around 10 AM."),
+      pick("st-charles", 2, "PICK #2", "Lewis & Clark Boat House and Nature Center", "Replica Lewis and Clark boats at the Boat House",
+        "A history museum along the Missouri River with full-scale replica boats and exhibits from the Lewis & Clark Expedition.",
+        "5/5", "Wheelchair accessible and ADA compliant, with elevators.", "About $3–7.", "Least busy on weekday mornings around 10 AM.")
+    ],
+    gem: gem("st-charles", "Grandma's Cookies", "A display of fresh cookies",
+      "A small old-town bakery with seasonal and everyday cookies, named the #1 cookie shop in USA Today's 10Best Readers' Choice awards.", "Open 10 AM to 6 PM Sunday to Tuesday and Thursday; 10 AM to 9 PM Wednesday, Friday, and Saturday")
+  });
+
+  setGuide("new-york", { card: "nyc",
+    name: "New York", state: "New York",
+    tagline: "The heartbeat of America. Global icons, deep history, and a pizza slice on every corner.",
+    description: "The city that never sleeps is also the most populous in the U.S. That brings global economic influence, unmatched cultural diversity, and centuries of history. It's known for the Statue of Liberty, the Empire State Building, New York-style pizza, and so much more.",
+    box: ["Vintage New York hoodie", "Handmade chocolates from Li-Lac Chocolates", "Spices from food markets in the Bronx", "Manhattan skyline art print"],
+    picks: [
+      pick("nyc", 1, "PICK #1", "The Statue of Liberty", "The Statue of Liberty against a blue sky",
+        "305 feet tall and built with 254,000 kg of copper. A gift from France to the U.S. that celebrates freedom, democracy, and friendship.",
+        "4/5", "Mostly wheelchair-friendly, and service animals are welcome. The pedestal balcony and the crown are not wheelchair accessible.", "About $0–26 per person for the ferry.", "Least busy on Wednesdays, 8:30–9:00 AM or 3:00–5:00 PM."),
+      pick("nyc", 2, "PICK #2", "The Metropolitan Museum of Art", "A sunlit sculpture hall inside the Metropolitan Museum of Art",
+        "New York's most iconic museum and one of the largest in the world. Home to priceless collections of art, architecture, and ancient artifacts.",
+        "5/5", "Wheelchair-friendly, with sign-language interpreters, discounted tickets, and much more.", "About $0–30 for tickets.", "Least busy on weekday mornings, 10:00–11:30 AM, or late weekday afternoons, 3:00–5:00 PM.")
+    ],
+    gem: gem("nyc", "Sweetie's Candy", "Shelves of colorful Swedish candy",
+      "A vibrant candy store run by a mother-and-daughter duo, with 160+ types of Swedish candy and unique photo booths.", "Open daily, 11 AM to 11 PM")
+  });
+
+  setGuide("santa-fe", { card: "santa-fe",
+    name: "Santa Fe", state: "New Mexico",
+    tagline: "The oldest state capital in the country, where Native and Spanish cultures meet.",
+    description: "The capital of New Mexico and the oldest state capital in the country. Founded in 1610, Santa Fe blends Native American and Spanish culture, historic landmarks, and a mountain setting.",
+    box: ["Woven folk-art textiles", "Glass and ceramic ornaments", "Local chile food", "Blue corn pancake and waffle mix"],
+    picks: [
+      pick("santa-fe", 1, "PICK #1", "Santa Fe Plaza", "Adobe buildings around Santa Fe Plaza",
+        "A public square in the heart of downtown Santa Fe, and a cultural, commercial, and social hub since the early 1600s.",
+        "3/5", "Mostly wheelchair-friendly, with paved paths and benches, but older buildings have limited access.", "Free, plus parking and shopping.", "Least busy on Sunday to Thursday nights."),
+      pick("santa-fe", 2, "PICK #2", "Ski Santa Fe", "Snowy slopes at Ski Santa Fe",
+        "A ski resort in the Sangre de Cristo Mountains with 90 trails, 6 lifts, and a summit at 12,075 feet.",
+        "5/5", "Accessible bathrooms, wheelchair lift loading assistance, adaptive programs, and more.", "About $22–132 per person.", "Least busy on Wednesday afternoons.")
+    ],
+    gem: gem("santa-fe", "Kakawa Chocolate House", "Chocolate elixirs and truffles at Kakawa",
+      "An artisanal chocolate house famous for its chocolate elixirs, truffles, caramels, and ice cream.", "Open 11 AM to 6 PM Monday to Saturday; 12 PM to 5:45 PM on Sundays")
+  });
+
+  setGuide("charleston", { card: "charleston",
+    name: "Charleston", state: "South Carolina",
+    tagline: "Pastel streets, Lowcountry food, and a coastline full of history.",
+    description: "South Carolina's most populous city, founded in 1670. Charleston is famous for its history, Lowcountry food, coast, and pastel architecture.",
+    box: ["Handcrafted sweetgrass baskets", "Local benne wafers", "Oyster shell dishes", "Palmetto roses and ornaments"],
+    picks: [
+      pick("charleston", 1, "PICK #1", "Rainbow Row", "Pastel houses along Rainbow Row",
+        "A row of 13 colorful, pastel historic Georgian houses, and a landmark of American historic preservation.",
+        "4/5", "Mostly wheelchair-friendly, but with some uneven surfaces.", "Free (tours cost extra).", "Least busy early in the morning, around 7:30 AM."),
+      pick("charleston", 2, "PICK #2", "Pineapple Fountain", "The pineapple fountain in Waterfront Park",
+        "A multi-layered, pineapple-shaped fountain in Waterfront Park and an iconic symbol of Charleston, perfect for photos.",
+        "5/5", "Wheelchair-friendly, with paved paths and accessible parking and bathrooms.", "Free.", "Least busy on Monday nights.")
+    ],
+    gem: gem("charleston", "Holey City Bagels", "Hand-rolled bagels",
+      "A popular bagel shop with hand-rolled bagels, boiled in malt syrup.", "Open 7 AM to 1 PM Wednesday to Monday; closed Tuesdays")
+  });
+
+  setGuide("denver", { card: "denver",
+    name: "Denver", state: "Colorado",
+    tagline: "The Mile High City, with the Rocky Mountains on the horizon.",
+    description: "Nicknamed the Mile High City, Denver is the capital and most populous city in Colorado, with about 715,000 residents and roughly 3 million in the greater metro area. It's known for the nearby Rocky Mountains, its culture, and its food.",
+    box: ["Etched map rocks glassware", "Colorado elk jerky", "Specialty keepsake coins", "Cotton wildflower bandanas"],
+    picks: [
+      pick("denver", 1, "PICK #1", "Denver Art Museum", "The angular exterior of the Denver Art Museum",
+        "Known for its unique architecture, with more than 70,000 works spanning Western, Indigenous, and contemporary art.",
+        "5/5", "Step-free access, mobility aids, sensory accommodations, and assistive tools.", "About $0–30 per person.", "Least busy on weekday mornings around 10 AM."),
+      pick("denver", 2, "PICK #2", "Red Rocks Park and Amphitheatre", "Red sandstone rocks around Red Rocks Amphitheatre",
+        "An open-air amphitheater and hiking area surrounded by giant red sandstone formations, just west of the city.",
+        "5/5", "Wheelchair and limited-mobility access, low-vision, blind, and deaf seating, accessible parking and bathrooms, and service animals allowed.", "Free (events cost extra).", "Least busy on weekday mornings, Monday through Wednesday.")
+    ],
+    gem: gem("denver", "Little Man Ice Cream", "The giant milk-can building of Little Man Ice Cream",
+      "A beloved Colorado ice cream company known for small-batch, handcrafted flavors and its unique giant metal cream-can storefront.", "Open 12 PM to 11 PM")
+  });
+
+  function insideHTML(city) {
+    const box = city.guide.box || [];
+    if (!box.length || (city.products && city.products.length)) return "";
+    return `
+      <div class="guide-inside">
+        <span class="guide-tag">INSIDE THE BOX</span>
+        <ul>${box.map(b => `<li>${b}</li>`).join("")}</ul>
+      </div>`;
+  }
+
+  function guideHTML(city) {
+    const g = city.guide;
+    const rows = list => list.map(r =>
+      `<div class="guide-row"><span class="guide-key">${r.k}</span><span>${r.t}</span></div>`).join("");
+    const noImg = "onerror=\"this.closest('article').classList.add('no-img');this.remove()\"";
+    const picks = g.picks.map((p, i) => `
+      <article class="guide-pick${i % 2 ? " flip" : ""}">
+        <img src="${p.image}" alt="${p.alt}" loading="lazy" ${noImg}>
+        <div class="guide-pick-text">
+          <span class="guide-tag">${p.tag}</span>
+          <h4>${p.name}</h4>
+          <p>${p.text}</p>
+          ${rows(p.rows)}
+        </div>
+      </article>`).join("");
+    const gem = g.gem;
+    return insideHTML(city) + `
+      <div class="city-box-heading">
+        <span>THE MARLOWBY GUIDE</span>
+        <h3>Where to Go</h3>
+        <p>Two must-sees and one hidden gem, with tips to skip the crowds.</p>
+      </div>
+      ${picks}
+      <article class="guide-gem">
+        <img src="${gem.image}" alt="${gem.alt}" loading="lazy" ${noImg}>
+        <div>
+          <span class="guide-tag gold">HIDDEN GEM</span>
+          <h4>${gem.name}</h4>
+          <p>${gem.text}</p>
+          <strong>${gem.hours}</strong>
+        </div>
+      </article>
+      <aside class="guide-note">
+        <i class="bi bi-info-circle-fill"></i>
+        <p><strong>Do your own research too.</strong> Our guide is a starting point. Hours, prices and availability change, so check each place's official website before you go.</p>
+      </aside>`;
+  }
+
+  /* ---------- 2. Voting (demo: saved in this browser only) ---------- */
+  const VOTE_KEY = "marlowbyVotes";
+  const SEED = { "new-york": 21, "new-orleans": 13, "austin": 9, "santa-fe": 8, "charleston": 7, "portland": 6, "denver": 5, "st-charles": 4 };
+  let votes = (function () {
+    try {
+      const d = JSON.parse(localStorage.getItem(VOTE_KEY));
+      if (d && d.counts) return d;
+    } catch (e) {}
+    return { counts: Object.assign({}, SEED), mine: null };
+  })();
+  function saveVotes() {
+    try { localStorage.setItem(VOTE_KEY, JSON.stringify(votes)); } catch (e) {}
+  }
+  // Chicago is shipping now, so people vote for what comes next.
+  const voteCities = () => citiesData.filter(c => c.id !== "chicago");
+  const cityName = id => (citiesData.find(c => c.id === id) || {}).name || id;
+
+  function voteHTML(openId, fromVoteBar) {
+    const pick = (fromVoteBar && openId !== "chicago") ? openId : (votes.mine || (openId !== "chicago" ? openId : null));
+    const options = voteCities().map(c => `
+      <label class="vote-option">
+        <input type="radio" name="vote-city" value="${c.id}"${c.id === pick ? " checked" : ""}>
+        <span>${c.name}, ${c.state}</span>
+      </label>`).join("");
+    return `
+      <section class="vote-panel" id="vote-panel">
+        <span class="vote-eyebrow">YOUR TURN</span>
+        <h3>Vote for Our Next City</h3>
+        <p>${openId === "chicago"
+          ? "Chicago is shipping now. Read the guides, then pick the city you want in a future box. One vote per person."
+          : "Read the guides, then pick the city you want in a future box. One vote per person."}</p>
+        <div class="vote-grid">
+          <form class="vote-form" id="vote-form">
+            <span class="vote-label">CAST YOUR VOTE</span>
+            ${options}
+            <button type="submit" class="vote-submit">Submit My Vote</button>
+            <p class="vote-msg" id="vote-msg" aria-live="polite"></p>
+          </form>
+          <div class="vote-results" id="vote-results"></div>
+        </div>
+      </section>`;
+  }
+
+  function renderResults() {
+    const box = document.getElementById("vote-results");
+    if (!box) return;
+    const list = voteCities().map(c => ({ id: c.id, name: c.name, n: votes.counts[c.id] || 0 }));
+    const total = list.reduce((s, c) => s + c.n, 0) || 1;
+    list.sort((a, b) => b.n - a.n);
+    box.innerHTML = `
+      <span class="vote-label vote-label-gold">RESULTS SO FAR (DEMO)</span>
+      ${list.map(c => {
+        const pct = Math.round(c.n / total * 100);
+        return `<div class="vote-bar-row">
+          <div class="vote-bar-top"><span>${c.name}${votes.mine === c.id ? " ✓ your vote" : ""}</span><b>${pct}%</b></div>
+          <div class="vote-track"><div class="vote-fill" style="width:${pct}%"></div></div>
+        </div>`;
+      }).join("")}
+      <span class="vote-note">Demo results. Votes are saved in this browser only.</span>`;
+  }
+
+  // Standings board under the city cards
+  function renderStandings() {
+    const box = document.getElementById("vote-standings");
+    if (!box) return;
+    const list = voteCities().map(c => ({ name: c.name, state: c.state, id: c.id, n: votes.counts[c.id] || 0 }));
+    const total = list.reduce((s, c) => s + c.n, 0);
+    list.sort((a, b) => b.n - a.n);
+    box.innerHTML = `
+      <div class="standings-head">
+        <span class="vote-eyebrow">THE VOTE</span>
+        <h3>Next City Standings</h3>
+        <p>${total} votes so far (demo). The top city ships next.</p>
+      </div>
+      <ol class="standings-list">
+        ${list.map((c, i) => {
+          const pct = total ? Math.round(c.n / total * 100) : 0;
+          return `<li class="standings-row${i === 0 ? " lead" : ""}">
+            <span class="standings-rank">${i + 1}</span>
+            <span class="standings-name">${c.name}<small>${c.state}</small>${i === 0 ? '<em class="standings-badge">Leading</em>' : ""}${votes.mine === c.id ? '<em class="standings-badge mine">Your vote</em>' : ""}</span>
+            <span class="standings-track"><span class="standings-fill" style="width:${pct}%"></span></span>
+            <span class="standings-pct">${pct}%<small>${c.n} votes</small></span>
+          </li>`;
+        }).join("")}
+      </ol>`;
+  }
+
+  function wireVote() {
+    renderResults();
+    const form = document.getElementById("vote-form");
+    const msg = document.getElementById("vote-msg");
+    if (!form) return;
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      const sel = form.querySelector('input[name="vote-city"]:checked');
+      if (!sel) { msg.textContent = "Pick a city first."; return; }
+      if (votes.mine === sel.value) { msg.textContent = "You already voted for " + cityName(sel.value) + "."; return; }
+      if (votes.mine) votes.counts[votes.mine] = Math.max(0, (votes.counts[votes.mine] || 0) - 1);
+      votes.counts[sel.value] = (votes.counts[sel.value] || 0) + 1;
+      votes.mine = sel.value;
+      saveVotes();
+      renderResults();
+      renderStandings();
+      msg.textContent = "Thanks! Your vote for " + cityName(sel.value) + " is in.";
+    });
+  }
+
+  /* ---------- 3. Hook into the existing pop-up ---------- */
+  const baseOpen = window.openCityModal;
+  window.openCityModal = function (cityId, scrollToVote) {
+    baseOpen(cityId);
+    const city0 = citiesData.find(c => c.id === cityId);
+    const hero = document.querySelector("#city-modal-content img");
+    if (hero) {
+      const fb = city0 && city0.fallback;
+      const hide = () => { hero.onerror = fb ? () => { hero.onerror = null; hero.style.display = "none"; } : null; if (fb) hero.src = fb; else hero.style.display = "none"; };
+      hero.onerror = hide;
+      if (hero.complete && hero.naturalWidth === 0) hide();
+    }
+    const city = citiesData.find(c => c.id === cityId);
+    const body = document.querySelector("#city-modal-content .city-modal-body");
+    if (!city || !body) return;
+    if (city.guide) {
+      const desc = body.querySelector(".city-full-description");
+      if (city.description && desc) desc.textContent = city.description;
+      const hasGrid = city.products && city.products.length;
+      if (!hasGrid) {
+        body.querySelector(".city-box-heading")?.remove();
+        body.querySelector(".city-products-grid")?.remove();
+      }
+      const anchor = hasGrid ? body.querySelector(".city-products-grid") : desc;
+      anchor.insertAdjacentHTML("afterend", guideHTML(city));
+    }
+    body.querySelector(".city-modal-footer").insertAdjacentHTML("beforebegin", voteHTML(cityId, scrollToVote));
+    wireVote();
+    if (scrollToVote) {
+      setTimeout(() => document.getElementById("vote-panel")?.scrollIntoView({ block: "start" }), 60);
+    }
+  };
+
+  /* ---------- 4. "Vote for this City" bar under each card ---------- */
+  function addVoteBars() {
+    document.querySelectorAll("#city-grid .city-card").forEach((card, i) => {
+      const c = citiesData[i];
+      if (!c || c.id === "chicago" || card.querySelector(".city-vote-bar")) return;
+      card.insertAdjacentHTML("beforeend",
+        `<button type="button" class="city-vote-bar" onclick="openCityModal('${c.id}', true)">Vote for this City <i class="bi bi-arrow-right" aria-hidden="true"></i></button>`);
+    });
+  }
+  function addStandings() {
+    const grid = document.getElementById("city-grid");
+    if (!grid || document.getElementById("vote-standings")) return;
+    grid.insertAdjacentHTML("afterend", '<section id="vote-standings" class="vote-standings" aria-live="polite"></section>');
+    renderStandings();
+  }
+  function fixCardImages() {
+    const ph = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4 3"><rect width="4" height="3" fill="#263B59"/></svg>');
+    document.querySelectorAll("#city-grid .city-card-image").forEach((img, i) => {
+      const fb = (citiesData[i] || {}).fallback;
+      const swap = () => { img.onerror = null; img.src = fb || ph; };
+      img.onerror = swap;
+      if (img.complete && img.naturalWidth === 0) swap();
+    });
+  }
+  function init() { addVoteBars(); addStandings(); fixCardImages(); }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+
    
 <!-- Custom Box Section -->
 <section id="custom-box" class="section">
