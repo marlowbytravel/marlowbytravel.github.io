@@ -4046,6 +4046,12 @@ section,
   white-space: nowrap;
 }
 
+.account-name i {
+  color: var(--marlowby-terracotta);
+  font-size: 16px;
+  margin-right: 5px;
+}
+
 /* Sign-out icon button */
 .sign-out-btn {
   display: inline-flex;
