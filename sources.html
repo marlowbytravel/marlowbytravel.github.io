@@ -32,71 +32,72 @@
       font-family: 'Source Sans 3', sans-serif;
     }
 
+<!-- =================================
+     ORIGINAL MARLOWBY HEADER
+================================= -->
 
-    /* =================================
-       TOP HEADER
-    ================================= */
+<header id="header" class="header">
 
-    .sources-header {
-      background: #3B281E;
-      width: 100%;
-      padding: 18px 0;
-    }
+  <div class="container">
 
-    .sources-topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
+    <!-- Top Row -->
+    <div class="top-row d-flex align-items-center justify-content-between">
 
-    /* Logo */
+      <!-- Logo -->
+      <a href="index.html" class="logo d-flex align-items-center">
+        <img src="assets/img/marlowby-icon.png" alt="Marlowby logo">
+        <span class="sitename">Marlowby</span>
+      </a>
 
-    .sources-logo {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-    }
+      <!-- Social and Account Links -->
+      <div class="social-links d-flex align-items-center">
 
-    .sources-logo img {
-      width: 52px;
-      height: 52px;
-      object-fit: contain;
-    }
+        <a href="#" aria-label="Instagram">
+          <i class="bi bi-instagram"></i>
+        </a>
 
-    .sources-logo span {
-      font-family: 'Berkshire Swash', cursive;
-      font-size: 34px;
-      color: #FAF6F0;
-    }
+        <a href="index.html" aria-label="Account">
+          <i class="bi bi-person"></i>
+        </a>
 
-    /* Right-side header icons */
+        <a href="index.html" class="account-greeting">
+          Hi, there
+        </a>
 
-    .sources-header-actions {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-    }
+        <a href="index.html" aria-label="Sign out">
+          <i class="bi bi-box-arrow-right"></i>
+        </a>
 
-    .sources-header-actions a {
-      color: #FAF6F0;
-      text-decoration: none;
-      font-size: 21px;
-      transition: color 0.3s ease;
-    }
+      </div>
 
-    .sources-header-actions a:hover {
-      color: #D4AF37;
-    }
+    </div>
 
-    .sources-header-actions .sources-greeting {
-      font-family: 'Playfair Display', serif;
-      font-size: 20px;
-      font-weight: 600;
-    }
+  </div>
 
 
+  <!-- Original Navigation Bar -->
+  <div class="nav-wrap">
+
+    <div class="container d-flex justify-content-center position-relative">
+
+      <nav id="navmenu" class="navmenu">
+
+        <ul>
+          <li><a href="index.html#hero">Home</a></li>
+          <li><a href="index.html#how-it-works">How It Works</a></li>
+          <li><a href="index.html#cities">Cities</a></li>
+          <li><a href="index.html#pricing">Pricing</a></li>
+        </ul>
+
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+
+      </nav>
+
+    </div>
+
+  </div>
+
+</header>
     /* =================================
        BOTTOM NAVIGATION BAR
     ================================= */
