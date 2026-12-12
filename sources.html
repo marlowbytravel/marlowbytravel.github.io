@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -32,103 +31,71 @@
       font-family: 'Source Sans 3', sans-serif;
     }
 
-<!-- =================================
-     ORIGINAL MARLOWBY HEADER
-================================= -->
 
-<header id="header" class="header">
-
-  <div class="container">
-
-    <!-- Top Row -->
-    <div class="top-row d-flex align-items-center justify-content-between">
-
-      <!-- Logo -->
-      <a href="index.html" class="logo d-flex align-items-center">
-        <img src="assets/img/marlowby-icon.png" alt="Marlowby logo">
-        <span class="sitename">Marlowby</span>
-      </a>
-
-      <!-- Social and Account Links -->
-      <div class="social-links d-flex align-items-center">
-
-        <a href="#" aria-label="Instagram">
-          <i class="bi bi-instagram"></i>
-        </a>
-
-        <a href="index.html" aria-label="Account">
-          <i class="bi bi-person"></i>
-        </a>
-
-        <a href="index.html" class="account-greeting">
-          Hi, there
-        </a>
-
-        <a href="index.html" aria-label="Sign out">
-          <i class="bi bi-box-arrow-right"></i>
-        </a>
-
-      </div>
-
-    </div>
-
-  </div>
-
-
-  <!-- Original Navigation Bar -->
-  <div class="nav-wrap">
-
-    <div class="container d-flex justify-content-center position-relative">
-
-      <nav id="navmenu" class="navmenu">
-
-        <ul>
-          <li><a href="index.html#hero">Home</a></li>
-          <li><a href="index.html#how-it-works">How It Works</a></li>
-          <li><a href="index.html#cities">Cities</a></li>
-          <li><a href="index.html#pricing">Pricing</a></li>
-        </ul>
-
-        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
-
-      </nav>
-
-    </div>
-
-  </div>
-
-</header>
     /* =================================
-       BOTTOM NAVIGATION BAR
+       ORIGINAL MARLOWBY HEADER
     ================================= */
 
-    .sources-nav-wrap {
-      background: #49392E;
-      width: 100%;
-      border-top: 1px solid rgba(250, 246, 240, 0.12);
+    .sources-page .header {
+      --background-color: #3B281E;
+      --default-color: #FAF6F0;
+      --heading-color: #FAF6F0;
+      --nav-color: #FAF6F0;
+      --nav-hover-color: #D4AF37;
+
+      background-color: #3B281E;
+      padding-top: 20px;
     }
 
-    .sources-navmenu ul {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 40px;
-      list-style: none;
-      margin: 0;
-      padding: 22px 0;
+    .sources-page .header .top-row {
+      padding-bottom: 10px;
     }
 
-    .sources-navmenu a {
-      color: #FAF6F0;
-      font-family: 'Source Sans 3', sans-serif;
-      font-size: 18px;
-      font-weight: 600;
+    .sources-page .header .logo {
       text-decoration: none;
-      transition: color 0.3s ease;
     }
 
-    .sources-navmenu a:hover {
+    .sources-page .header .logo img {
+      max-height: 40px;
+      margin-right: 10px;
+    }
+
+    .sources-page .header .logo .sitename {
+      font-family: 'Berkshire Swash', cursive;
+      font-size: 28px;
+      font-weight: 400;
+      color: #FAF6F0;
+      margin: 0;
+    }
+
+    .sources-page .header .social-links a {
+      color: #FAF6F0;
+      padding: 0 8px;
+      display: inline-block;
+      font-size: 18px;
+      transition: 0.3s;
+      text-decoration: none;
+    }
+
+    .sources-page .header .social-links a:hover {
       color: #D4AF37;
+    }
+
+    .sources-page .header .account-greeting {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .sources-page .header .nav-wrap {
+      background-color: rgba(250, 246, 240, 0.08);
+      margin-top: 10px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .sources-page .header .mobile-nav-toggle {
+      color: #FAF6F0;
     }
 
 
@@ -246,39 +213,29 @@
 
     @media (max-width: 767px) {
 
-      .sources-topbar {
+      .sources-page .header .top-row {
         flex-wrap: wrap;
-        gap: 15px;
-      }
-
-      .sources-logo img {
-        width: 43px;
-        height: 43px;
-      }
-
-      .sources-logo span {
-        font-size: 27px;
-      }
-
-      .sources-header-actions {
         gap: 12px;
       }
 
-      .sources-header-actions a {
-        font-size: 18px;
+      .sources-page .header .logo img {
+        max-height: 40px;
       }
 
-      .sources-header-actions .sources-greeting {
-        font-size: 15px;
+      .sources-page .header .logo .sitename {
+        font-size: 25px;
       }
 
-      .sources-navmenu ul {
-        gap: 18px;
-        flex-wrap: wrap;
-        padding: 16px 12px;
+      .sources-page .header .social-links {
+        padding-right: 40px;
       }
 
-      .sources-navmenu a {
+      .sources-page .header .social-links a {
+        font-size: 16px;
+        padding: 0 5px;
+      }
+
+      .sources-page .header .account-greeting {
         font-size: 15px;
       }
 
@@ -305,71 +262,71 @@
 
 
   <!-- =================================
-       MARLOWBY TOP HEADER
+       ORIGINAL MARLOWBY HEADER
   ================================= -->
 
-  <header class="sources-header">
+  <header id="header" class="header">
 
-    <div class="sources-topbar container">
+    <div class="container">
 
-      <!-- Logo -->
-      <a href="index.html" class="sources-logo">
+      <!-- Top Row -->
+      <div class="top-row d-flex align-items-center justify-content-between">
 
-        <img src="assets/img/marlowby-icon.png" alt="Marlowby logo">
-
-        <span>Marlowby</span>
-
-      </a>
-
-
-      <!-- Right-side icons -->
-      <div class="sources-header-actions">
-
-        <a href="#" aria-label="Instagram" title="Instagram">
-          <i class="bi bi-instagram"></i>
+        <!-- Logo -->
+        <a href="index.html" class="logo d-flex align-items-center">
+          <img src="assets/img/marlowby-icon.png" alt="Marlowby logo">
+          <span class="sitename">Marlowby</span>
         </a>
 
-        <a href="index.html#open-login" aria-label="Account" title="Account">
-          <i class="bi bi-person"></i>
-        </a>
+        <!-- Social and Account Links -->
+        <div class="social-links d-flex align-items-center">
 
-        <a href="index.html#open-login" class="sources-greeting">
-          Hi, Hamsika
-        </a>
+          <a href="#" aria-label="Instagram" title="Instagram">
+            <i class="bi bi-instagram"></i>
+          </a>
 
-        <a href="index.html" aria-label="Sign out" title="Sign out">
-          <i class="bi bi-box-arrow-right"></i>
-        </a>
+          <a href="index.html" aria-label="Account" title="Account">
+            <i class="bi bi-person"></i>
+          </a>
+
+          <a href="index.html" class="account-greeting">
+            Hi, there
+          </a>
+
+          <a href="index.html" aria-label="Sign out" title="Sign out">
+            <i class="bi bi-box-arrow-right"></i>
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- Original Navigation Bar -->
+    <div class="nav-wrap">
+
+      <div class="container d-flex justify-content-center position-relative">
+
+        <nav id="navmenu" class="navmenu">
+
+          <ul>
+            <li><a href="index.html#hero">Home</a></li>
+            <li><a href="index.html#how-it-works">How It Works</a></li>
+            <li><a href="index.html#cities">Cities</a></li>
+            <li><a href="index.html#pricing">Pricing</a></li>
+          </ul>
+
+          <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+
+        </nav>
 
       </div>
 
     </div>
 
   </header>
-
-
-  <!-- =================================
-       MARLOWBY NAVIGATION
-  ================================= -->
-
-  <div class="sources-nav-wrap">
-
-    <div class="container d-flex justify-content-center">
-
-      <nav class="sources-navmenu">
-
-        <ul>
-          <li><a href="index.html#hero">Home</a></li>
-          <li><a href="index.html#how-it-works">How It Works</a></li>
-          <li><a href="index.html#cities">Cities</a></li>
-          <li><a href="index.html#pricing">Pricing</a></li>
-        </ul>
-
-      </nav>
-
-    </div>
-
-  </div>
 
 
   <main>
@@ -396,7 +353,6 @@
       </div>
 
     </section>
-
 
 
     <!-- =================================
@@ -466,7 +422,6 @@
         </p>
 
       </section>
-
 
 
       <!-- CITY TRAVEL GUIDES -->
@@ -591,7 +546,6 @@
       </section>
 
 
-
       <!-- ADDITIONAL CITIES -->
       <section class="source-section">
 
@@ -610,17 +564,13 @@
   </main>
 
 
-
   <!-- =================================
        BACK TO HOME
   ================================= -->
 
   <div class="back-home">
-
     <a href="index.html">← Back to Home</a>
-
   </div>
-
 
 
   <!-- =================================
@@ -632,7 +582,6 @@
     <div class="container">
 
       <div class="row gy-5">
-
 
         <!-- Marlowby Introduction -->
         <div class="col-lg-4">
@@ -678,7 +627,6 @@
         </div>
 
 
-
         <!-- Explore -->
         <div class="col-lg-2 col-6">
 
@@ -699,7 +647,6 @@
         </div>
 
 
-
         <!-- Community -->
         <div class="col-lg-2 col-6">
 
@@ -717,7 +664,6 @@
           </div>
 
         </div>
-
 
 
         <!-- Contact -->
@@ -751,7 +697,6 @@
       </div>
 
     </div>
-
 
 
     <!-- Footer Bottom -->
@@ -792,6 +737,23 @@
 
   </footer>
 
+
+  <!-- =================================
+       MOBILE NAVIGATION
+  ================================= -->
+
+  <script>
+    const mobileToggle = document.querySelector('.mobile-nav-toggle');
+
+    if (mobileToggle) {
+      mobileToggle.addEventListener('click', function () {
+        document.body.classList.toggle('mobile-nav-active');
+
+        this.classList.toggle('bi-list');
+        this.classList.toggle('bi-x');
+      });
+    }
+  </script>
 
 </body>
 </html>
