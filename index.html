@@ -38,6 +38,7 @@
 
   
 
+
 <header id="header" class="header fixed-top">
   <div class="container-fluid container-xl">
 
@@ -49,15 +50,13 @@
         <h1 class="sitename">Marlowby</h1>
       </a>
 
-      <!-- Desktop and mobile header controls -->
+      <!-- Instagram and account controls -->
       <div class="header-account">
 
-        <!-- Instagram stays outside the navigation -->
         <a href="#" class="instagram-link" aria-label="Instagram">
           <i class="bi bi-instagram"></i>
         </a>
 
-        <!-- Desktop account controls -->
         <a href="#" id="open-login" class="login-nav-link">
           Sign In
         </a>
@@ -79,41 +78,29 @@
 
       </div>
 
-      <!-- Navigation -->
-      <nav id="navmenu" class="navmenu">
-
-        <ul>
-          <li><a href="#hero" class="active">Home</a></li>
-          <li><a href="#how-it-works">How It Works</a></li>
-          <li><a href="#cities">Cities</a></li>
-          <li><a href="#pricing">Pricing</a></li>
-
-          <!-- Mobile-only account controls -->
-          <li class="mobile-account-item">
-            <a href="#" id="mobile-open-login">Sign In</a>
-          </li>
-
-          <li class="mobile-account-item">
-            <div id="mobile-account-menu" class="mobile-account-menu" hidden>
-              <span id="mobile-account-name"></span>
-
-              <button
-                type="button"
-                id="mobile-sign-out-btn"
-                aria-label="Sign out">
-                <i class="bi bi-box-arrow-right"></i>
-              </button>
-            </div>
-          </li>
-        </ul>
-
-        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
-
-      </nav>
-
     </div>
+
+    <!-- Original navigation structure -->
+    <div class="nav-wrap">
+      <div class="container d-flex justify-content-center position-relative">
+
+        <nav id="navmenu" class="navmenu">
+          <ul>
+            <li><a href="#hero" class="active">Home</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#cities">Cities</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+          </ul>
+
+          <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+        </nav>
+
+      </div>
+    </div>
+
   </div>
 </header>
+
 
 
   <main class="main">
