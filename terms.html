@@ -25,19 +25,11 @@
   <link href="assets/css/main.css" rel="stylesheet">
 
   <style>
-    /* =================================
-       GENERAL PAGE STYLES
-    ================================= */
-
     .sources-page {
       background: #FAF6F0;
       color: #3B281E;
       font-family: 'Source Sans 3', sans-serif;
     }
-
-    /* =================================
-       ORIGINAL MARLOWBY HEADER
-    ================================= */
 
     .sources-page .header {
       --background-color: #3B281E;
@@ -45,10 +37,8 @@
       --heading-color: #FAF6F0;
       --nav-color: #FAF6F0;
       --nav-hover-color: #D4AF37;
-
       background-color: #3B281E;
       padding-top: 20px;
-
       position: sticky;
       top: 0;
       width: 100%;
@@ -76,7 +66,7 @@
       margin: 0;
     }
 
-    .sources-page .header .social-links a {
+    .sources-page .header .social-links a:not(.login-nav-link) {
       color: #FAF6F0;
       padding: 0 8px;
       display: inline-block;
@@ -85,14 +75,8 @@
       text-decoration: none;
     }
 
-    .sources-page .header .social-links a:hover {
+    .sources-page .header .social-links a:not(.login-nav-link):hover {
       color: #D4AF37;
-    }
-
-    .sources-page .header .account-greeting {
-      font-family: 'Playfair Display', serif;
-      font-size: 20px;
-      font-weight: 600;
     }
 
     .sources-page .header .nav-wrap {
@@ -105,10 +89,6 @@
     .sources-page .header .mobile-nav-toggle {
       color: #FAF6F0;
     }
-
-    /* =================================
-       CREAM TITLE BANNER
-    ================================= */
 
     .sources-hero {
       width: 100%;
@@ -141,59 +121,38 @@
       font-size: 17px;
     }
 
-    /* =================================
-       SOURCES CONTENT
-    ================================= */
-
-    .sources-main {
-      max-width: 950px;
+    .legal-wrap {
+      max-width: 820px;
       margin: 0 auto;
-      padding: 50px 25px 35px;
+      padding: 50px 20px 20px;
     }
 
-    .source-section {
-      margin-bottom: 40px;
-      padding-bottom: 25px;
-      border-bottom: 1px solid #DCCDBD;
-    }
-
-    .source-section h2 {
-      color: #C85A32;
+    .legal-wrap h2 {
       font-family: 'Playfair Display', serif;
-      font-weight: 700;
-      font-size: 27px;
-      margin-bottom: 20px;
-    }
-
-    .source-section h3 {
+      font-size: 1.5rem;
+      margin: 34px 0 10px;
       color: #3B281E;
-      font-family: 'Playfair Display', serif;
-      font-size: 20px;
-      font-weight: 600;
-      margin: 25px 0 10px;
     }
 
-    .citation {
-      margin: 13px 0;
-      padding-left: 28px;
-      text-indent: -28px;
+    .legal-wrap p,
+    .legal-wrap li {
+      font-size: 1.05rem;
       line-height: 1.7;
-      overflow-wrap: anywhere;
-    }
-
-    .citation a {
-      color: #C85A32;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    .citation a:hover {
       color: #3B281E;
     }
 
-    /* =================================
-       BACK TO HOME
-    ================================= */
+    .legal-wrap ul {
+      padding-left: 1.2rem;
+    }
+
+    .legal-note {
+      background: #fff;
+      border-left: 4px solid #C85A32;
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin: 0 0 10px;
+      box-shadow: 0 2px 10px rgba(59,40,30,.08);
+    }
 
     .back-home {
       text-align: center;
@@ -211,12 +170,7 @@
       color: #D4AF37;
     }
 
-    /* =================================
-       MOBILE RESPONSIVENESS
-    ================================= */
-
     @media (max-width: 767px) {
-
       .sources-page .header .top-row {
         flex-wrap: wrap;
         gap: 12px;
@@ -234,13 +188,9 @@
         padding-right: 40px;
       }
 
-      .sources-page .header .social-links a {
+      .sources-page .header .social-links a:not(.login-nav-link) {
         font-size: 16px;
         padding: 0 5px;
-      }
-
-      .sources-page .header .account-greeting {
-        font-size: 15px;
       }
 
       .sources-hero {
@@ -250,32 +200,15 @@
       .sources-hero h1 {
         font-size: 34px;
       }
-
-      .sources-main {
-        padding-left: 20px;
-        padding-right: 20px;
-      }
     }
-
-    .legal-wrap{max-width:820px;margin:0 auto;padding:50px 20px 20px;}
-    .legal-wrap h2{font-family:'Playfair Display',serif;font-size:1.5rem;margin:34px 0 10px;color:#3B281E;}
-    .legal-wrap p,.legal-wrap li{font-size:1.05rem;line-height:1.7;color:#3B281E;}
-    .legal-wrap ul{padding-left:1.2rem;}
-    .legal-note{background:#fff;border-left:4px solid #C85A32;border-radius:8px;padding:16px 20px;margin:0 0 10px;box-shadow:0 2px 10px rgba(59,40,30,.08);}
   </style>
 </head>
 
-
 <body class="sources-page">
 
-  <!-- =================================
-       ORIGINAL MARLOWBY HEADER
-  ================================= -->
-
+  <!-- MARLOWBY HEADER -->
   <header id="header" class="header">
-
     <div class="container">
-
       <div class="top-row d-flex align-items-center justify-content-between">
 
         <a href="index.html" class="logo d-flex align-items-center">
@@ -289,47 +222,41 @@
             <i class="bi bi-instagram"></i>
           </a>
 
-          <a href="index.html" aria-label="Account" title="Account">
-            <i class="bi bi-person"></i>
+          <a href="#" id="open-login" class="login-nav-link">
+            Sign In
           </a>
 
-          <a href="index.html" class="account-greeting">
-            Hi, there
-          </a>
+          <div id="account-menu" class="account-menu" hidden>
+            <span class="account-name">
+              <i class="bi bi-person"></i>
+              <span id="account-name"></span>
+            </span>
 
-          <a href="index.html" aria-label="Sign out" title="Sign out">
-            <i class="bi bi-box-arrow-right"></i>
-          </a>
+            <button type="button" id="sign-out-btn" class="sign-out-btn" aria-label="Sign out">
+              <i class="bi bi-box-arrow-right"></i>
+            </button>
+          </div>
 
         </div>
       </div>
     </div>
 
-    <!-- Original Navigation Bar -->
     <div class="nav-wrap">
       <div class="container d-flex justify-content-center position-relative">
-
         <nav id="navmenu" class="navmenu">
-
           <ul>
             <li><a href="index.html#hero">Home</a></li>
             <li><a href="index.html#how-it-works">How It Works</a></li>
             <li><a href="index.html#cities">Cities</a></li>
             <li><a href="index.html#pricing">Pricing</a></li>
           </ul>
-
           <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
-
         </nav>
-
       </div>
     </div>
-
   </header>
 
-
   <main>
-
     <section class="sources-hero">
       <div class="container">
         <span class="subtitle">The Fine Print</span>
@@ -339,7 +266,12 @@
     </section>
 
     <div class="legal-wrap">
-      <div class="legal-note"><p style="margin:0"><strong>Please note:</strong> Marlowby Travel is a fictional company created for a Business Professionals of America (BPA) Website Design and Development competition. No real products are sold, no payments are collected, and no boxes are shipped.</p></div>
+      <div class="legal-note">
+        <p style="margin:0">
+          <strong>Please note:</strong> Marlowby Travel is a fictional company created for a Business Professionals of America (BPA) Website Design and Development competition. No real products are sold, no payments are collected, and no boxes are shipped.
+        </p>
+      </div>
+
       <p><em>Last updated: December 2026</em></p>
 
       <h2>Using this site</h2>
@@ -363,34 +295,19 @@
       <h2>Changes</h2>
       <p>We may update these terms as the project changes. Questions can be sent to <a href="mailto:info@marlowby.com">info@marlowby.com</a>.</p>
     </div>
-
   </main>
-
-
-  <!-- =================================
-       BACK TO HOME
-  ================================= -->
 
   <div class="back-home">
     <a href="index.html">← Back to Home</a>
   </div>
 
-
-  <!-- =================================
-       ORIGINAL MARLOWBY FOOTER
-  ================================= -->
-
+  <!-- FOOTER -->
   <footer id="footer" class="footer dark-background">
-
     <div class="container">
-
       <div class="row gy-5">
 
-        <!-- Marlowby Introduction -->
         <div class="col-lg-4">
-
           <div class="footer-content">
-
             <a href="index.html" class="logo d-flex align-items-center mb-4">
               <span class="sitename">Marlowby</span>
             </a>
@@ -403,40 +320,24 @@
             </p>
 
             <div class="newsletter-form">
-
               <h5>Stay Updated</h5>
-
               <p>Get updates about upcoming destinations and boxes.</p>
 
               <form action="#" method="post">
-
                 <div class="input-group">
-
-                  <input type="email" name="email" class="form-control"
-                    placeholder="Enter your email" required>
-
+                  <input type="email" name="email" class="form-control" placeholder="Enter your email" required>
                   <button type="submit" class="btn-subscribe">
                     <i class="bi bi-send"></i>
                   </button>
-
                 </div>
-
               </form>
-
             </div>
-
           </div>
-
         </div>
 
-
-        <!-- Explore -->
         <div class="col-lg-2 col-6">
-
           <div class="footer-links">
-
             <h4>Explore</h4>
-
             <ul>
               <li><a href="index.html#hero"><i class="bi bi-chevron-right"></i> Home</a></li>
               <li><a href="index.html#about"><i class="bi bi-chevron-right"></i> About Us</a></li>
@@ -444,143 +345,106 @@
               <li><a href="index.html#cities"><i class="bi bi-chevron-right"></i> Explore Cities</a></li>
               <li><a href="index.html#pricing"><i class="bi bi-chevron-right"></i> What's Inside</a></li>
             </ul>
-
           </div>
-
         </div>
 
-
-        <!-- Community -->
         <div class="col-lg-2 col-6">
-
           <div class="footer-links">
-
             <h4>Community</h4>
-
             <ul>
               <li><a href="index.html#cities"><i class="bi bi-chevron-right"></i> Vote for a City</a></li>
               <li><a href="index.html#faq"><i class="bi bi-chevron-right"></i> FAQs</a></li>
               <li><a href="index.html#contact"><i class="bi bi-chevron-right"></i> Contact</a></li>
-              <li><a href="sources.html"><i class="bi bi-chevron-right"></i> Sources & Credits</a></li>
+              <li><a href="sources.html"><i class="bi bi-chevron-right"></i> Sources &amp; Credits</a></li>
             </ul>
-
           </div>
-
         </div>
 
-
-        <!-- Contact -->
         <div class="col-lg-4">
-
           <div class="footer-contact">
-
             <h4>Let's Connect</h4>
-
             <div class="contact-item">
-
               <div class="contact-icon">
                 <i class="bi bi-envelope"></i>
               </div>
-
               <div class="contact-info">
                 <p>info@marlowby.com</p>
               </div>
-
             </div>
-
             <p>
               Have a city, maker, or product we should discover?
               We'd love to hear from you!
             </p>
-
           </div>
-
         </div>
 
       </div>
-
     </div>
 
-
-    <!-- Footer Bottom -->
     <div class="footer-bottom">
-
       <div class="container">
-
         <div class="row align-items-center">
-
           <div class="col-lg-6">
-
             <div class="copyright">
-
               <p>
                 © <span>Copyright</span>
                 <strong class="px-1 sitename">Marlowby</strong>
                 <span>All Rights Reserved</span>
               </p>
-
             </div>
-
           </div>
 
           <div class="col-lg-6">
-
             <div class="footer-bottom-links">
               <a href="privacy.html">Privacy Policy</a>
               <a href="terms.html">Terms of Service</a>
             </div>
-
           </div>
-
         </div>
-
       </div>
-
     </div>
-
   </footer>
 
-
-  <!-- =================================
-       MOBILE NAVIGATION
-  ================================= -->
-
+  <!-- MOBILE NAVIGATION -->
   <script>
     const mobileToggle = document.querySelector('.mobile-nav-toggle');
 
     if (mobileToggle) {
       mobileToggle.addEventListener('click', function () {
         document.body.classList.toggle('mobile-nav-active');
-
         this.classList.toggle('bi-list');
         this.classList.toggle('bi-x');
       });
     }
   </script>
-<!-- MARLOWBY LOGIN POPUP -->
-<div class="overlay" id="overlay">
-  <div class="login-box">
-    <button type="button" class="close" id="close-login" aria-label="Close login popup">
-      <span aria-hidden="true">✕</span>
-    </button>
-    <h2>Marlowby</h2>
-    <p>Welcome back! Your next adventure awaits.</p>
 
-    <button type="button" id="googleSignIn" class="google-btn">Continue with Google</button>
+  <!-- MARLOWBY LOGIN POPUP -->
+  <div class="overlay" id="overlay">
+    <div class="login-box">
+      <button type="button" class="close" id="close-login" aria-label="Close login popup">
+        <span aria-hidden="true">✕</span>
+      </button>
 
-    <div class="divider"><span>or</span></div>
+      <h2>Marlowby</h2>
+      <p>Welcome back! Your next adventure awaits.</p>
 
-    <input type="email" id="login-email" placeholder="Email address" autocomplete="email">
-    <input type="password" id="login-password" placeholder="Password" autocomplete="current-password">
+      <button type="button" id="googleSignIn" class="google-btn">Continue with Google</button>
 
-    <button type="button" id="loginBtn" class="login-btn">Log In</button>
-    <button type="button" id="signupBtn" class="signup-btn">Create Account</button>
+      <div class="divider"><span>or</span></div>
 
-    <p id="auth-feedback" aria-live="polite"></p>
+      <input type="email" id="login-email" placeholder="Email address" autocomplete="email">
+      <input type="password" id="login-password" placeholder="Password" autocomplete="current-password">
+
+      <button type="button" id="loginBtn" class="login-btn">Log In</button>
+      <button type="button" id="signupBtn" class="signup-btn">Create Account</button>
+
+      <p id="auth-feedback" aria-live="polite"></p>
+    </div>
   </div>
-</div>
-<!-- END LOGIN POPUP -->
-<script src="assets/js/main.js"></script>
-<script type="module" src="assets/js/firebase.js"></script>
+  <!-- END LOGIN POPUP -->
+
+  <script src="assets/js/main.js"></script>
+  <script type="module" src="assets/js/firebase.js"></script>
+
 </body>
 </html>
