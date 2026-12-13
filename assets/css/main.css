@@ -3796,6 +3796,11 @@ section,
   cursor: pointer;
   transition: all 0.25s ease;
 }
+.sources-page .header .top-row .login-nav-link:hover {
+  background-color: #D9A036;
+  border-color: #D9A036;
+  color: #3B281E;
+}
 
 .header .top-row .login-nav-link:hover,
 .header .top-row .login-nav-link:active {
