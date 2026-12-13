@@ -3781,21 +3781,29 @@ section,
 # Marlowby Login & Sign In
 --------------------------------------------------------------*/
 
-/* Sign In Button */
-.header .top-row .login-nav-link {
+/* Sources page header Sign In */
+.sources-page .header .top-row .social-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.sources-page .header .top-row .login-nav-link {
   display: inline-block;
   background-color: #C85A32;
   color: #FAF6F0;
   font-family: var(--nav-font);
   font-size: 16px;
   font-weight: 600;
-  text-decoration: none;
   padding: 11px 24px;
   border: 2px solid #C85A32;
   border-radius: 5px;
-  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  line-height: 1.4;
   transition: all 0.25s ease;
 }
+
 .sources-page .header .top-row .login-nav-link:hover {
   background-color: #D9A036;
   border-color: #D9A036;
