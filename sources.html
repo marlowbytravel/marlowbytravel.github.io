@@ -279,23 +279,30 @@
 
         <div class="social-links d-flex align-items-center">
 
+          
+        <div class="social-links d-flex align-items-center">
+
           <a href="https://www.instagram.com/marlowby_travel/" target="_blank" rel="noopener noreferrer" class="instagram-link" aria-label="Instagram">
             <i class="bi bi-instagram"></i>
           </a>
 
-          <a href="index.html" aria-label="Account" title="Account">
-            <i class="bi bi-person"></i>
+          <a href="#" id="open-login" class="login-nav-link">
+            Sign In
           </a>
 
-          <a href="index.html" class="account-greeting">
-            Hi, there
-          </a>
+          <div id="account-menu" class="account-menu" hidden>
+            <span class="account-name">
+              <i class="bi bi-person"></i>
+              <span id="account-name"></span>
+            </span>
 
-          <a href="index.html" aria-label="Sign out" title="Sign out">
-            <i class="bi bi-box-arrow-right"></i>
-          </a>
+            <button type="button" id="sign-out-btn" class="sign-out-btn" aria-label="Sign out">
+              <i class="bi bi-box-arrow-right"></i>
+            </button>
+          </div>
 
         </div>
+
       </div>
     </div>
 
