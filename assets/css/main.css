@@ -3781,14 +3781,14 @@ section,
 # Marlowby Login & Sign In
 --------------------------------------------------------------*/
 
-/* Sources page header Sign In */
-.sources-page .header .top-row .social-links {
+/* All page headers: Sign In */
+.header .top-row .social-links {
   display: flex;
   align-items: center;
   gap: 24px;
 }
 
-.sources-page .header .top-row .login-nav-link {
+.header .top-row .login-nav-link {
   display: inline-block;
   background-color: #C85A32;
   color: #FAF6F0;
@@ -3804,7 +3804,7 @@ section,
   transition: all 0.25s ease;
 }
 
-.sources-page .header .top-row .login-nav-link:hover {
+.header .top-row .login-nav-link:hover {
   background-color: #D9A036;
   border-color: #D9A036;
   color: #3B281E;
