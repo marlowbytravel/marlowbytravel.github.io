@@ -1663,7 +1663,7 @@ if (document.readyState === "loading") {
             <h5>Stay Updated</h5>
             <p>Get updates about upcoming destinations and boxes.</p>
             <!-- Connect this form to a working signup service before launch -->
-            <form action="#" method="post">
+            <form action="#" method="post" onsubmit="event.preventDefault();this.innerHTML='<p>Thanks!</p>';">
               <div class="input-group">
                 <input type="email" name="email" class="form-control"
                   placeholder="Enter your email" required>
