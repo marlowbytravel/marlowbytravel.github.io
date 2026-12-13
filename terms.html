@@ -1,0 +1,562 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Terms of Service | Marlowby</title>
+
+  <!-- Favicons -->
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Marlowby Stylesheet -->
+  <link href="assets/css/main.css" rel="stylesheet">
+
+  <style>
+    /* =================================
+       GENERAL PAGE STYLES
+    ================================= */
+
+    .sources-page {
+      background: #FAF6F0;
+      color: #3B281E;
+      font-family: 'Source Sans 3', sans-serif;
+    }
+
+    /* =================================
+       ORIGINAL MARLOWBY HEADER
+    ================================= */
+
+    .sources-page .header {
+      --background-color: #3B281E;
+      --default-color: #FAF6F0;
+      --heading-color: #FAF6F0;
+      --nav-color: #FAF6F0;
+      --nav-hover-color: #D4AF37;
+
+      background-color: #3B281E;
+      padding-top: 20px;
+
+      position: sticky;
+      top: 0;
+      width: 100%;
+      z-index: 997;
+    }
+
+    .sources-page .header .top-row {
+      padding-bottom: 10px;
+    }
+
+    .sources-page .header .logo {
+      text-decoration: none;
+    }
+
+    .sources-page .header .logo img {
+      max-height: 40px;
+      margin-right: 10px;
+    }
+
+    .sources-page .header .logo .sitename {
+      font-family: 'Berkshire Swash', cursive;
+      font-size: 28px;
+      font-weight: 400;
+      color: #FAF6F0;
+      margin: 0;
+    }
+
+    .sources-page .header .social-links a {
+      color: #FAF6F0;
+      padding: 0 8px;
+      display: inline-block;
+      font-size: 18px;
+      transition: 0.3s;
+      text-decoration: none;
+    }
+
+    .sources-page .header .social-links a:hover {
+      color: #D4AF37;
+    }
+
+    .sources-page .header .account-greeting {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .sources-page .header .nav-wrap {
+      background-color: rgba(250, 246, 240, 0.08);
+      margin-top: 10px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .sources-page .header .mobile-nav-toggle {
+      color: #FAF6F0;
+    }
+
+    /* =================================
+       CREAM TITLE BANNER
+    ================================= */
+
+    .sources-hero {
+      width: 100%;
+      background-color: #F1E6D6;
+      padding: 75px 20px 65px;
+      text-align: center;
+      border-top: 1px solid #E9DED0;
+      border-bottom: 1px solid #E9DED0;
+    }
+
+    .sources-hero h1 {
+      color: #3B281E;
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      font-weight: 700;
+      margin: 15px 0;
+    }
+
+    .sources-hero .subtitle {
+      color: #C85A32;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .sources-hero p {
+      color: #3B281E;
+      max-width: 700px;
+      margin: 0 auto;
+      font-size: 17px;
+    }
+
+    /* =================================
+       SOURCES CONTENT
+    ================================= */
+
+    .sources-main {
+      max-width: 950px;
+      margin: 0 auto;
+      padding: 50px 25px 35px;
+    }
+
+    .source-section {
+      margin-bottom: 40px;
+      padding-bottom: 25px;
+      border-bottom: 1px solid #DCCDBD;
+    }
+
+    .source-section h2 {
+      color: #C85A32;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 27px;
+      margin-bottom: 20px;
+    }
+
+    .source-section h3 {
+      color: #3B281E;
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 600;
+      margin: 25px 0 10px;
+    }
+
+    .citation {
+      margin: 13px 0;
+      padding-left: 28px;
+      text-indent: -28px;
+      line-height: 1.7;
+      overflow-wrap: anywhere;
+    }
+
+    .citation a {
+      color: #C85A32;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .citation a:hover {
+      color: #3B281E;
+    }
+
+    /* =================================
+       BACK TO HOME
+    ================================= */
+
+    .back-home {
+      text-align: center;
+      padding: 15px 20px 60px;
+    }
+
+    .back-home a {
+      color: #C85A32;
+      font-weight: 600;
+      font-size: 17px;
+      text-decoration: none;
+    }
+
+    .back-home a:hover {
+      color: #D4AF37;
+    }
+
+    /* =================================
+       MOBILE RESPONSIVENESS
+    ================================= */
+
+    @media (max-width: 767px) {
+
+      .sources-page .header .top-row {
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .sources-page .header .logo img {
+        max-height: 40px;
+      }
+
+      .sources-page .header .logo .sitename {
+        font-size: 25px;
+      }
+
+      .sources-page .header .social-links {
+        padding-right: 40px;
+      }
+
+      .sources-page .header .social-links a {
+        font-size: 16px;
+        padding: 0 5px;
+      }
+
+      .sources-page .header .account-greeting {
+        font-size: 15px;
+      }
+
+      .sources-hero {
+        padding: 55px 20px 45px;
+      }
+
+      .sources-hero h1 {
+        font-size: 34px;
+      }
+
+      .sources-main {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+    }
+
+    .legal-wrap{max-width:820px;margin:0 auto;padding:50px 20px 20px;}
+    .legal-wrap h2{font-family:'Playfair Display',serif;font-size:1.5rem;margin:34px 0 10px;color:#3B281E;}
+    .legal-wrap p,.legal-wrap li{font-size:1.05rem;line-height:1.7;color:#3B281E;}
+    .legal-wrap ul{padding-left:1.2rem;}
+    .legal-note{background:#fff;border-left:4px solid #C85A32;border-radius:8px;padding:16px 20px;margin:0 0 10px;box-shadow:0 2px 10px rgba(59,40,30,.08);}
+  </style>
+</head>
+
+
+<body class="sources-page">
+
+  <!-- =================================
+       ORIGINAL MARLOWBY HEADER
+  ================================= -->
+
+  <header id="header" class="header">
+
+    <div class="container">
+
+      <div class="top-row d-flex align-items-center justify-content-between">
+
+        <a href="index.html" class="logo d-flex align-items-center">
+          <img src="assets/img/marlowby-icon.png" alt="Marlowby Travel logo">
+          <h1 class="sitename">Marlowby</h1>
+        </a>
+
+        <div class="social-links d-flex align-items-center">
+
+          <a href="#" aria-label="Instagram" title="Instagram">
+            <i class="bi bi-instagram"></i>
+          </a>
+
+          <a href="index.html" aria-label="Account" title="Account">
+            <i class="bi bi-person"></i>
+          </a>
+
+          <a href="index.html" class="account-greeting">
+            Hi, there
+          </a>
+
+          <a href="index.html" aria-label="Sign out" title="Sign out">
+            <i class="bi bi-box-arrow-right"></i>
+          </a>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Original Navigation Bar -->
+    <div class="nav-wrap">
+      <div class="container d-flex justify-content-center position-relative">
+
+        <nav id="navmenu" class="navmenu">
+
+          <ul>
+            <li><a href="index.html#hero">Home</a></li>
+            <li><a href="index.html#how-it-works">How It Works</a></li>
+            <li><a href="index.html#cities">Cities</a></li>
+            <li><a href="index.html#pricing">Pricing</a></li>
+          </ul>
+
+          <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+
+        </nav>
+
+      </div>
+    </div>
+
+  </header>
+
+
+  <main>
+
+    <section class="sources-hero">
+      <div class="container">
+        <span class="subtitle">The Fine Print</span>
+        <h1>Terms of Service</h1>
+        <p>The simple rules for using this demonstration site.</p>
+      </div>
+    </section>
+
+    <div class="legal-wrap">
+      <div class="legal-note"><p style="margin:0"><strong>Please note:</strong> Marlowby Travel is a fictional company created for a Business Professionals of America (BPA) Website Design and Development competition. No real products are sold, no payments are collected, and no boxes are shipped.</p></div>
+      <p><em>Last updated: December 2026</em></p>
+
+      <h2>Using this site</h2>
+      <p>By using this website you agree to these terms. The site is provided for educational and competition purposes only.</p>
+
+      <h2>No real orders</h2>
+      <p>Choosing a plan and pressing the buy button creates a <strong>preorder demonstration</strong>. No payment is collected, no order is placed, no box will ship, and no subscription is created. Prices shown are examples only.</p>
+
+      <h2>Content and images</h2>
+      <p>City photos, descriptions, and travel information are included to illustrate the concept. Photo and source credits are listed on our <a href="sources.html">Sources &amp; Credits</a> page. Some content was created with the help of AI tools as part of the project.</p>
+
+      <h2>Accounts</h2>
+      <p>If you create an account, please use information you are comfortable sharing. You are responsible for keeping your password private. Accounts on this demonstration site may be removed at any time.</p>
+
+      <h2>Community votes</h2>
+      <p>City votes are for fun and to show how a community feature could work. They are not official results and may be reset.</p>
+
+      <h2>No guarantees</h2>
+      <p>The site is provided as is. Travel details, prices, and availability shown here are fictional and should not be used to plan a real trip or make a purchase.</p>
+
+      <h2>Changes</h2>
+      <p>We may update these terms as the project changes. Questions can be sent to <a href="mailto:info@marlowby.com">info@marlowby.com</a>.</p>
+    </div>
+
+  </main>
+
+
+  <!-- =================================
+       BACK TO HOME
+  ================================= -->
+
+  <div class="back-home">
+    <a href="index.html">← Back to Home</a>
+  </div>
+
+
+  <!-- =================================
+       ORIGINAL MARLOWBY FOOTER
+  ================================= -->
+
+  <footer id="footer" class="footer dark-background">
+
+    <div class="container">
+
+      <div class="row gy-5">
+
+        <!-- Marlowby Introduction -->
+        <div class="col-lg-4">
+
+          <div class="footer-content">
+
+            <a href="index.html" class="logo d-flex align-items-center mb-4">
+              <span class="sitename">Marlowby</span>
+            </a>
+
+            <p class="mb-4">
+              <em>
+                Explore a new city,
+                <span class="gold-text">one box at a time</span>
+              </em>
+            </p>
+
+            <div class="newsletter-form">
+
+              <h5>Stay Updated</h5>
+
+              <p>Get updates about upcoming destinations and boxes.</p>
+
+              <form action="#" method="post">
+
+                <div class="input-group">
+
+                  <input type="email" name="email" class="form-control"
+                    placeholder="Enter your email" required>
+
+                  <button type="submit" class="btn-subscribe">
+                    <i class="bi bi-send"></i>
+                  </button>
+
+                </div>
+
+              </form>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- Explore -->
+        <div class="col-lg-2 col-6">
+
+          <div class="footer-links">
+
+            <h4>Explore</h4>
+
+            <ul>
+              <li><a href="index.html#hero"><i class="bi bi-chevron-right"></i> Home</a></li>
+              <li><a href="index.html#about"><i class="bi bi-chevron-right"></i> About Us</a></li>
+              <li><a href="index.html#how-it-works"><i class="bi bi-chevron-right"></i> How It Works</a></li>
+              <li><a href="index.html#cities"><i class="bi bi-chevron-right"></i> Explore Cities</a></li>
+              <li><a href="index.html#custom-box"><i class="bi bi-chevron-right"></i> What's Inside</a></li>
+            </ul>
+
+          </div>
+
+        </div>
+
+
+        <!-- Community -->
+        <div class="col-lg-2 col-6">
+
+          <div class="footer-links">
+
+            <h4>Community</h4>
+
+            <ul>
+              <li><a href="index.html#cities"><i class="bi bi-chevron-right"></i> Vote for a City</a></li>
+              <li><a href="index.html#faq"><i class="bi bi-chevron-right"></i> FAQs</a></li>
+              <li><a href="index.html#contact"><i class="bi bi-chevron-right"></i> Contact</a></li>
+              <li><a href="sources.html"><i class="bi bi-chevron-right"></i> Sources & Credits</a></li>
+            </ul>
+
+          </div>
+
+        </div>
+
+
+        <!-- Contact -->
+        <div class="col-lg-4">
+
+          <div class="footer-contact">
+
+            <h4>Let's Connect</h4>
+
+            <div class="contact-item">
+
+              <div class="contact-icon">
+                <i class="bi bi-envelope"></i>
+              </div>
+
+              <div class="contact-info">
+                <p>info@marlowby.com</p>
+              </div>
+
+            </div>
+
+            <p>
+              Have a city, maker, or product we should discover?
+              We'd love to hear from you!
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+
+      <div class="container">
+
+        <div class="row align-items-center">
+
+          <div class="col-lg-6">
+
+            <div class="copyright">
+
+              <p>
+                © <span>Copyright</span>
+                <strong class="px-1 sitename">Marlowby</strong>
+                <span>All Rights Reserved</span>
+              </p>
+
+            </div>
+
+          </div>
+
+          <div class="col-lg-6">
+
+            <div class="footer-bottom-links">
+              <a href="privacy.html">Privacy Policy</a>
+              <a href="terms.html">Terms of Service</a>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+
+  <!-- =================================
+       MOBILE NAVIGATION
+  ================================= -->
+
+  <script>
+    const mobileToggle = document.querySelector('.mobile-nav-toggle');
+
+    if (mobileToggle) {
+      mobileToggle.addEventListener('click', function () {
+        document.body.classList.toggle('mobile-nav-active');
+
+        this.classList.toggle('bi-list');
+        this.classList.toggle('bi-x');
+      });
+    }
+  </script>
+
+</body>
+</html>
