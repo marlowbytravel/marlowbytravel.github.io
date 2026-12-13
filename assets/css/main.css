@@ -3777,18 +3777,8 @@ section,
   font-weight: 400;
 }
 
-/*--------------------------------------------------------------
-# Marlowby Login & Sign In
---------------------------------------------------------------*/
-
 /* All page headers: Sign In */
-.header .top-row .social-links {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-}
-
-.header .top-row .login-nav-link {
+.header .login-nav-link {
   display: inline-block;
   background-color: #C85A32;
   color: #FAF6F0;
@@ -3804,13 +3794,12 @@ section,
   transition: all 0.25s ease;
 }
 
-.header .top-row .login-nav-link:hover,
-.header .top-row .login-nav-link:active {
+.header .login-nav-link:hover,
+.header .login-nav-link:active {
   background-color: #D9A036;
   border-color: #D9A036;
   color: #3B281E;
 }
-
 /* Popup Background */
 .overlay {
   position: fixed;
