@@ -4072,7 +4072,7 @@ section,
   transform: none;
 }
 
-/* Restore desktop header alignment */
+@media (max-width:1199px){#header .top-row{display:flex;align-items:center;justify-content:space-between;padding-right:44px;}#header .top-row .logo{width:auto;min-width:0;}#header .header-account{display:flex;align-items:center;gap:12px;margin-left:auto;flex-shrink:0;}}@media (max-width:360px){#header .top-row .logo .sitename{font-size:22px;}#header .top-row .logo img{margin-right:6px;}} /* Restore desktop header alignment */
 @media (min-width: 1200px) {
     #header .top-row {
         display: flex !important;
